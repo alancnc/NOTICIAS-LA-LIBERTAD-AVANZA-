@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TarjetaNoticia } from "@/components/TarjetaNoticia";
 import { EstadoVacio } from "@/components/ui";
-import { CATEGORIAS, MAPA_CATEGORIAS } from "@/lib/config";
+import { CATEGORIAS, MAPA_CATEGORIAS, SITIO } from "@/lib/config";
 import { conteoPorCategoria, noticiasPorCategoria } from "@/lib/noticias";
 
 export const revalidate = 60;
@@ -26,7 +26,7 @@ export async function generateMetadata({
     description: categoria.descripcion,
     alternates: { canonical: `/categoria/${categoria.clave}` },
     openGraph: {
-      title: `${categoria.nombre} | LLA Noticias Misiones`,
+      title: `${categoria.nombre} | ${SITIO.nombre}`,
       description: categoria.descripcion,
       type: "website",
     },

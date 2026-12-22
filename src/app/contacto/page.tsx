@@ -2,35 +2,35 @@ import type { Metadata } from "next";
 import { SITIO } from "@/lib/config";
 
 export const metadata: Metadata = {
-  title: "Contacto y prensa",
+  title: "Contacto",
   description:
-    "Canales de contacto de La Libertad Avanza Misiones para prensa, vecinos y militancia.",
+    "Canales de contacto de Adrián Núñez para vecinos, prensa y quienes quieran sumarse al espacio en Misiones.",
   alternates: { canonical: "/contacto" },
 };
 
 const CANALES = [
   {
-    titulo: "Prensa y medios",
+    titulo: "Escribime",
     texto:
-      "Solicitudes de entrevistas, acreditaciones y material institucional para medios de comunicación.",
-    accion: `mailto:${SITIO.email}`,
-    etiqueta: SITIO.email,
-  },
-  {
-    titulo: "Vecinos y denuncias",
-    texto:
-      "¿Tenés un reclamo en tu barrio o querés acercarnos información? Escribinos directo por WhatsApp.",
+      "¿Tenés un reclamo en tu barrio, una propuesta o querés acercarme información? Contame tu caso y le doy seguimiento.",
     accion: SITIO.redes.whatsapp,
     etiqueta: "Escribir por WhatsApp",
     externo: true,
   },
   {
-    titulo: "Sumate al espacio",
+    titulo: "Sumate",
     texto:
-      "Participá de las actividades en tu municipio y enterate de todo en nuestro grupo de WhatsApp.",
+      "Participá de las actividades en tu municipio y enterate de todo en el grupo de WhatsApp del espacio.",
     accion: SITIO.redes.grupoWhatsapp,
     etiqueta: "Unirme al grupo",
     externo: true,
+  },
+  {
+    titulo: "Prensa y medios",
+    texto:
+      "Solicitudes de entrevistas, notas y material para medios de comunicación.",
+    accion: `mailto:${SITIO.email}`,
+    etiqueta: SITIO.email,
   },
 ];
 
@@ -47,13 +47,14 @@ export default function Contacto() {
       <header className="relative degrade-lla">
         <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6">
           <p className="font-manrope text-xs font-bold uppercase tracking-[0.25em] text-lla-300">
-            Estamos para escucharte
+            Estoy para escucharte
           </p>
           <h1 className="font-instrument mt-3 text-4xl text-white sm:text-5xl">
-            Contacto y prensa
+            Contacto
           </h1>
           <p className="font-inter mt-4 max-w-2xl text-base leading-relaxed text-lla-100">
-            Escribinos por el canal que corresponda y te respondemos a la brevedad.
+            Escribime por el canal que te quede más cómodo y te respondo a la
+            brevedad.
           </p>
         </div>
       </header>
@@ -79,9 +80,9 @@ export default function Contacto() {
         </div>
 
         <section className="vidrio mt-12 rounded-xl p-8">
-          <h2 className="font-instrument text-2xl text-white">Seguinos en redes</h2>
+          <h2 className="font-instrument text-2xl text-white">Seguime en redes</h2>
           <p className="font-inter mt-2 text-sm leading-relaxed text-fg-muted">
-            Toda la actividad del espacio, también en nuestros canales oficiales.
+            Toda la actividad, también en los canales oficiales del espacio.
             Teléfono de contacto: {SITIO.telefono}.
           </p>
           <div className="font-manrope mt-5 flex flex-wrap gap-3">

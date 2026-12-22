@@ -1,35 +1,16 @@
 import Link from "next/link";
 import { Hero } from "@/components/Hero";
+import { AguilaLLA } from "@/components/Logo";
 import { TarjetaNoticia, TarjetaPrincipal, FilaNoticia } from "@/components/TarjetaNoticia";
 import { CintaUrgente, EstadoVacio, TituloSeccion } from "@/components/ui";
-import { CATEGORIAS, SITIO } from "@/lib/config";
-import {
-  conteoPorCategoria,
-  noticiasPorCategoria,
-  noticiasUrgentes,
-  obtenerNoticias,
-} from "@/lib/noticias";
+import { EJES, SITIO } from "@/lib/config";
+import { noticiasUrgentes, obtenerNoticias } from "@/lib/noticias";
 
 export const revalidate = 60;
 
 export default function Inicio() {
   const noticias = obtenerNoticias();
   const urgentes = noticiasUrgentes();
-  const conteo = conteoPorCategoria();
-
-  if (noticias.length === 0) {
-    return (
-      <>
-        <Hero />
-        <div className="relative mx-auto max-w-3xl px-4 py-24 sm:px-6">
-          <EstadoVacio
-            titulo="Todavía no hay noticias publicadas"
-            mensaje="Cuando se publique la primera nota va a aparecer acá automáticamente."
-          />
-        </div>
-      </>
-    );
-  }
 
   const ordenadas = [
     ...noticias.filter((n) => n.destacada),
@@ -37,127 +18,164 @@ export default function Inicio() {
   ];
   const [apertura, ...restantes] = ordenadas;
   const columna = restantes.slice(0, 4);
-  // La grilla repite las últimas notas a propósito: con pocas publicadas
-  // evita que la sección quede con una sola tarjeta suelta.
   const grilla = restantes.slice(0, 6);
-  const masLeidas = noticias.slice(0, 5);
 
   return (
     <>
       <Hero />
       <CintaUrgente noticias={urgentes} />
 
-      {/* Apertura */}
-      <section className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
-        <div className="vidrio rounded-2xl p-4 sm:p-6 lg:p-8">
-          <div className="grid gap-8 lg:grid-cols-3">
-            <div className="lg:col-span-2">
-              <TarjetaPrincipal noticia={apertura} />
+      {/* Presentación */}
+      <section className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="vidrio rounded-2xl p-6 sm:p-10">
+          <div className="grid items-center gap-8 lg:grid-cols-5">
+            <div className="lg:col-span-3">
+              <p className="font-manrope text-xs font-bold uppercase tracking-[0.25em] text-brand">
+                Quién soy
+              </p>
+              <h2 className="font-instrument mt-3 text-3xl leading-tight text-white sm:text-4xl">
+                Comprometido con el futuro de {SITIO.provincia}
+              </h2>
+              <p className="font-inter mt-4 text-base leading-relaxed text-fg-muted">
+                Formo parte de {SITIO.espacio} en {SITIO.provincia}. Trabajo para
+                que las ideas de la libertad lleguen a cada municipio, con
+                presencia permanente en el territorio y propuestas concretas para
+                los problemas reales de los misioneros.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Link
+                  href="/trayectoria"
+                  className="font-cabin rounded-[10px] bg-acento px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#8f52ff]"
+                >
+                  Mi trayectoria
+                </Link>
+                <Link
+                  href="/propuestas"
+                  className="font-cabin rounded-[10px] border border-white/20 px-6 py-3 text-sm font-medium text-white transition-colors hover:border-acento hover:bg-white/5"
+                >
+                  Mis propuestas
+                </Link>
+              </div>
             </div>
 
-            <aside className="lg:col-span-1">
-              <h2 className="font-instrument mb-1 border-b border-white/15 pb-3 text-2xl text-white">
-                Lo último
-              </h2>
-              <div className="divide-y divide-white/10">
-                {columna.map((n) => (
-                  <FilaNoticia key={n.slug} noticia={n} />
-                ))}
+            {/*
+              PENDIENTE: reemplazar por un retrato de Adrián.
+              Mientras no haya foto, se muestra el emblema del espacio.
+            */}
+            <div className="lg:col-span-2">
+              <div className="relative flex aspect-4/5 items-center justify-center overflow-hidden rounded-xl degrade-lla">
+                <AguilaLLA className="h-1/2 w-auto opacity-30" />
               </div>
-              <Link
-                href="/noticias"
-                className="font-manrope mt-4 block rounded-lg border border-white/15 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:border-acento hover:bg-white/5"
-              >
-                Ver todas las noticias →
-              </Link>
-            </aside>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Grilla general */}
-      {grilla.length > 0 && (
-        <section className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-          <div className="vidrio rounded-2xl p-4 sm:p-6 lg:p-8">
-            <TituloSeccion href="/noticias">Últimas noticias</TituloSeccion>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {grilla.map((n) => (
-                <TarjetaNoticia key={n.slug} noticia={n} />
-              ))}
-            </div>
+      {/* Ejes de trabajo */}
+      <section className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <div className="vidrio rounded-2xl p-4 sm:p-6 lg:p-8">
+          <TituloSeccion href="/propuestas" enlaceTexto="Ver todas">
+            Mis ejes de trabajo
+          </TituloSeccion>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {EJES.map((e, i) => (
+              <Link
+                key={e.clave}
+                href="/propuestas"
+                className="vidrio group rounded-xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-acento/60"
+              >
+                <span className="font-instrument block text-3xl leading-none text-lla-300 tabular-nums">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="font-instrument mt-3 text-xl text-white transition-colors group-hover:text-lla-300">
+                  {e.titulo}
+                </h3>
+                <p className="font-inter mt-2 text-sm leading-relaxed text-fg-muted">
+                  {e.resumen}
+                </p>
+              </Link>
+            ))}
           </div>
+        </div>
+      </section>
+
+      {/* Novedades */}
+      {noticias.length === 0 ? (
+        <section className="relative mx-auto max-w-3xl px-4 py-10 sm:px-6">
+          <EstadoVacio
+            titulo="Todavía no hay novedades publicadas"
+            mensaje="Cuando se publique la primera nota va a aparecer acá automáticamente."
+          />
         </section>
+      ) : (
+        <>
+          <section className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+            <div className="vidrio rounded-2xl p-4 sm:p-6 lg:p-8">
+              <TituloSeccion href="/noticias">Últimas novedades</TituloSeccion>
+              <div className="grid gap-8 lg:grid-cols-3">
+                <div className="lg:col-span-2">
+                  <TarjetaPrincipal noticia={apertura} />
+                </div>
+                <aside className="lg:col-span-1">
+                  <div className="divide-y divide-white/10">
+                    {columna.map((n) => (
+                      <FilaNoticia key={n.slug} noticia={n} />
+                    ))}
+                  </div>
+                  <Link
+                    href="/noticias"
+                    className="font-manrope mt-4 block rounded-lg border border-white/15 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:border-acento hover:bg-white/5"
+                  >
+                    Ver todas las novedades →
+                  </Link>
+                </aside>
+              </div>
+            </div>
+          </section>
+
+          {grilla.length > 0 && (
+            <section className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+              <div className="vidrio rounded-2xl p-4 sm:p-6 lg:p-8">
+                <TituloSeccion href="/noticias">Más actividad</TituloSeccion>
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  {grilla.map((n) => (
+                    <TarjetaNoticia key={n.slug} noticia={n} />
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+        </>
       )}
 
-      {/* Franja institucional */}
+      {/* Cierre */}
       <section className="relative degrade-lla my-10">
         <div className="mx-auto max-w-7xl px-4 py-14 text-center sm:px-6 lg:px-8">
           <p className="font-manrope text-xs font-bold uppercase tracking-[0.25em] text-lla-300">
-            La Libertad Avanza · {SITIO.provincia}
+            {SITIO.espacio} · {SITIO.provincia}
           </p>
           <h2 className="font-instrument mx-auto mt-4 max-w-3xl text-3xl leading-tight text-white sm:text-5xl">
-            Las ideas de la libertad, en cada rincón de la provincia
+            Las ideas se sostienen con trabajo y con gente
           </h2>
           <p className="font-inter mx-auto mt-4 max-w-2xl text-base leading-relaxed text-lla-100">
-            Seguí toda la actividad del espacio en Misiones: propuestas legislativas,
-            recorridas territoriales, comunicados oficiales y la agenda de cada semana.
+            Si querés participar de las actividades en tu municipio, acercar una
+            propuesta o contarme un problema de tu barrio, escribime.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link
-              href="/el-espacio"
-              className="font-cabin rounded-[10px] bg-white px-6 py-3 text-sm font-medium text-lla-800 transition-transform hover:scale-105"
-            >
-              Conocé el espacio
-            </Link>
-            <Link
               href="/contacto"
+              className="font-cabin rounded-[10px] bg-white px-6 py-3 text-sm font-medium text-lla-900 transition-transform hover:scale-105"
+            >
+              Escribirme
+            </Link>
+            <a
+              href={SITIO.redes.grupoWhatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
               className="font-cabin rounded-[10px] border-2 border-white/40 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-white/10"
             >
-              Sumate o escribinos
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Secciones + más leídas */}
-      <section className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="vidrio rounded-2xl p-4 sm:p-6 lg:p-8">
-          <div className="grid gap-10 lg:grid-cols-3">
-            <div className="lg:col-span-2">
-              <TituloSeccion>Por sección</TituloSeccion>
-              <div className="grid gap-6 sm:grid-cols-2">
-                {CATEGORIAS.filter((c) => (conteo.get(c.clave) ?? 0) > 0)
-                  .slice(0, 4)
-                  .map((c) => {
-                    const ultima = noticiasPorCategoria(c.clave)[0];
-                    return (
-                      <div key={c.clave}>
-                        <Link
-                          href={`/categoria/${c.clave}`}
-                          className="font-manrope text-sm font-bold uppercase tracking-wider text-brand hover:opacity-70"
-                        >
-                          {c.nombre}
-                          <span className="ml-2 font-medium text-fg-subtle">
-                            ({conteo.get(c.clave)})
-                          </span>
-                        </Link>
-                        <div className="mt-2">
-                          <FilaNoticia noticia={ultima} />
-                        </div>
-                      </div>
-                    );
-                  })}
-              </div>
-            </div>
-
-            <aside className="lg:col-span-1">
-              <TituloSeccion>Más leídas</TituloSeccion>
-              <div className="divide-y divide-white/10">
-                {masLeidas.map((n, i) => (
-                  <FilaNoticia key={n.slug} noticia={n} numero={i + 1} />
-                ))}
-              </div>
-            </aside>
+              Sumate al grupo
+            </a>
           </div>
         </div>
       </section>

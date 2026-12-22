@@ -11,7 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const fijas: MetadataRoute.Sitemap = [
     { url: SITIO.url, lastModified: ultimaActualizacion, changeFrequency: "hourly", priority: 1 },
     { url: `${SITIO.url}/noticias`, lastModified: ultimaActualizacion, changeFrequency: "hourly", priority: 0.9 },
-    { url: `${SITIO.url}/el-espacio`, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${SITIO.url}/trayectoria`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITIO.url}/propuestas`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITIO.url}/contacto`, changeFrequency: "monthly", priority: 0.4 },
   ];
 

@@ -4,14 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AguilaLLA } from "./Logo";
-import { CATEGORIAS } from "@/lib/config";
+import { CATEGORIAS, NAVEGACION, SITIO } from "@/lib/config";
 
-const ENLACES_NAV = [
-  { etiqueta: "Inicio", href: "/" },
-  { etiqueta: "Noticias", href: "/noticias", desplegable: true },
-  { etiqueta: "Institucional", href: "/el-espacio" },
-  { etiqueta: "Contacto", href: "/contacto" },
-];
+const ENLACES_NAV = NAVEGACION;
 
 function ChevronDown() {
   return (
@@ -33,26 +28,23 @@ function ChevronDown() {
 }
 
 /**
- * En la barra el wordmark va en HTML y no como parte del PNG: el logo
- * original es muy ancho y su texto quedaría ilegible a esta altura.
+ * El nombre va en HTML y no como parte de un PNG, para que se lea nítido
+ * a la altura de la barra. El águila acompaña como marca del espacio.
  */
 function LogoEncabezado() {
   return (
     <Link
       href="/"
       className="flex items-center gap-3"
-      aria-label="La Libertad Avanza Misiones — Inicio"
+      aria-label={`${SITIO.nombre} — Inicio`}
     >
       <AguilaLLA className="h-10 w-auto shrink-0 sm:h-12" />
       <span className="font-manrope leading-none">
-        <span className="block text-[0.58rem] font-bold uppercase tracking-[0.2em] text-white/75">
-          La
+        <span className="block text-xl font-extrabold uppercase leading-none tracking-tight text-white sm:text-2xl">
+          Adrián Núñez
         </span>
-        <span className="mt-0.5 block text-lg font-extrabold uppercase leading-none tracking-tight text-white sm:text-xl">
-          Libertad Avanza
-        </span>
-        <span className="mt-0.5 block text-[0.68rem] font-bold uppercase tracking-[0.3em] text-white">
-          Misiones
+        <span className="mt-1 block text-[0.6rem] font-bold uppercase tracking-[0.22em] text-white/75">
+          {SITIO.espacio} · {SITIO.provincia}
         </span>
       </span>
     </Link>
@@ -127,7 +119,7 @@ export function Encabezado() {
             href="/contacto"
             className="rounded-lg border border-[#d4d4d4] bg-white px-4 py-2 font-manrope text-sm font-semibold text-[#171717] transition-colors hover:bg-white/90"
           >
-            Prensa
+            Contacto
           </Link>
           <Link
             href="/contacto"
@@ -182,7 +174,7 @@ export function Encabezado() {
                 href="/contacto"
                 className="rounded-lg border border-[#d4d4d4] bg-white px-8 py-3 font-manrope text-sm font-semibold text-[#171717]"
               >
-                Prensa
+                Contacto
               </Link>
               <Link
                 href="/contacto"

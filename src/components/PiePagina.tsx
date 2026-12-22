@@ -17,10 +17,16 @@ export function PiePagina() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Marca */}
           <div className="lg:col-span-1">
-            <LogoCompleto className="h-20 w-auto sm:h-24" />
+            <p className="text-2xl font-extrabold uppercase leading-none tracking-tight text-white">
+              Adrián Núñez
+            </p>
+            <p className="mt-2 text-[0.6rem] font-bold uppercase tracking-[0.22em] text-lla-300">
+              {SITIO.espacio} · {SITIO.provincia}
+            </p>
+            <LogoCompleto className="mt-5 h-16 w-auto" />
             <p className="font-inter mt-4 text-sm leading-relaxed text-lla-200">
-              Portal de noticias del espacio en la provincia de {SITIO.provincia}.
-              Toda la actividad política, legislativa y territorial en un solo lugar.
+              Sitio personal de Adrián Núñez. Trayectoria, propuestas y toda la
+              actividad en la provincia de {SITIO.provincia}.
             </p>
             <div className="mt-5 flex gap-2">
               {REDES.map((red) => (
@@ -59,25 +65,30 @@ export function PiePagina() {
             </ul>
           </div>
 
-          {/* Institucional */}
+          {/* Navegación */}
           <div>
             <h2 className="text-sm font-bold uppercase tracking-wider text-white">
-              Institucional
+              Adrián Núñez
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <Link href="/el-espacio" className="text-lla-200 transition-colors hover:text-white">
-                  El espacio en Misiones
+                <Link href="/trayectoria" className="text-lla-200 transition-colors hover:text-white">
+                  Mi trayectoria
+                </Link>
+              </li>
+              <li>
+                <Link href="/propuestas" className="text-lla-200 transition-colors hover:text-white">
+                  Mis propuestas
                 </Link>
               </li>
               <li>
                 <Link href="/noticias" className="text-lla-200 transition-colors hover:text-white">
-                  Todas las noticias
+                  Todas las novedades
                 </Link>
               </li>
               <li>
                 <Link href="/contacto" className="text-lla-200 transition-colors hover:text-white">
-                  Contacto y prensa
+                  Contacto
                 </Link>
               </li>
               <li>
@@ -91,18 +102,18 @@ export function PiePagina() {
           {/* Contacto */}
           <div>
             <h2 className="text-sm font-bold uppercase tracking-wider text-white">
-              Prensa
+              Contacto
             </h2>
             <p className="font-inter mt-4 text-sm leading-relaxed text-lla-200">
-              ¿Tenés información, una denuncia o querés difundir una actividad?
-              Escribinos y nos ponemos en contacto.
+              ¿Tenés una propuesta, un reclamo de tu barrio o querés difundir una
+              actividad? Escribime y nos ponemos en contacto.
             </p>
             <div className="font-cabin mt-4 flex flex-wrap gap-2">
               <a
                 href={`mailto:${SITIO.email}`}
                 className="inline-flex items-center gap-2 rounded-[10px] bg-white px-4 py-2.5 text-sm font-medium text-lla-900 transition-colors hover:bg-lla-100"
               >
-                Escribir a prensa
+                Escribir por correo
               </a>
               <a
                 href={SITIO.redes.whatsapp}
