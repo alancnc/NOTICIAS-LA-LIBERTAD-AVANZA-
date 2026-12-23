@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CompartirNota } from "@/components/CompartirNota";
-import { ListaTrabajos } from "@/components/ListaTrabajos";
+import { FichaTrabajo } from "@/components/FichaTrabajo";
 import { GraficoInformes } from "@/components/GraficoInformes";
 import { Video } from "@/components/Video";
 import { SITIO } from "@/lib/config";
@@ -40,35 +41,29 @@ export default async function PaginaTrabajo({ params }: Props) {
   return (
     <>
       <article>
-        <header className="ancho flex min-h-[78svh] flex-col justify-end pb-16 pt-32">
-          <p className="rotulo flex flex-wrap items-center gap-3">
+        <header className="ancho pb-12 pt-14 sm:pt-20">
+          <p className="nota flex flex-wrap items-center gap-3 font-medium text-uva">
+            <Link href="/trabajo" className="enlace">
+              Trabajo {SITIO.anio}
+            </Link>
             {t.tema}
-            {t.estado && <span className="pastilla">{t.estado}</span>}
+            {t.estado && <span className="estado">{t.estado}</span>}
           </p>
-          <h1 className={`mt-6 ${t.titulo.length > 28 ? "titular" : "gigante"}`}>{t.titulo}</h1>
-          <p className="parrafo mt-8">{t.resumen}</p>
+          <h1 className="titulo-1 mt-6 max-w-[15em] text-tinta">{t.titulo}</h1>
+          <p className="bajada mt-6">{t.resumen}</p>
         </header>
 
-        {t.video && t.videoHorizontal ? (
-          <Video src={t.video} titulo={t.videoTitulo ?? t.titulo} className="aspect-video max-h-[92svh] w-full" />
-        ) : (
-          <div className="relative aspect-4/3 max-h-[92svh] w-full sm:aspect-16/9">
-            <Image src={t.imagen} alt={t.imagenAlt} fill priority sizes="100vw" className="object-cover" style={{ objectPosition: t.posicion }} />
-          </div>
-        )}
+        <div className="ancho">
+          {t.video && t.videoHorizontal ? (
+            <Video src={t.video} titulo={t.videoTitulo ?? t.titulo} className="aspect-video w-full" />
+          ) : (
+            <div className="relative aspect-3/2 overflow-hidden rounded-[4px] sm:aspect-16/9">
+              <Image src={t.imagen} alt={t.imagenAlt} fill priority sizes="(max-width: 1280px) 100vw, 1200px" className="object-cover" style={{ objectPosition: t.posicion }} />
+            </div>
+          )}
+        </div>
 
-        {t.cifras.length > 0 && (
-          <dl className="ancho flex flex-col gap-x-16 gap-y-10 pt-20 lg:flex-row lg:flex-wrap">
-            {t.cifras.map((c) => (
-              <div key={c.etiqueta} className="flex max-w-[300px] flex-col-reverse justify-end">
-                <dt className="mt-3">{c.etiqueta}</dt>
-                <dd className="titular whitespace-nowrap">{c.valor}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-
-        <div className="ancho grid gap-16 py-20 lg:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="ancho grid gap-x-20 gap-y-14 py-16 lg:grid-cols-[minmax(0,1fr)_320px]">
           <div>
             <div className="cuerpo" dangerouslySetInnerHTML={{ __html: t.contenidoHtml }} />
             {t.enlace && (
@@ -76,44 +71,65 @@ export default async function PaginaTrabajo({ params }: Props) {
                 {t.enlaceTexto}
               </a>
             )}
+            {t.cita && (
+              <figure className="mt-14 border-t-2 border-violeta pt-6">
+                <blockquote className="max-w-[24em] text-[clamp(22px,2.4vw,30px)] font-bold leading-[1.3] tracking-[-0.02em] text-violeta">
+                  “{t.cita}”
+                </blockquote>
+                <figcaption className="nota mt-4">
+                  {SITIO.nombre}
+                  {t.citaFecha && `, ${t.citaFecha}`}
+                </figcaption>
+              </figure>
+            )}
           </div>
-          {videoLateral && (
-            <Video src={t.video!} titulo={t.videoTitulo ?? t.titulo} className="aspect-9/16 w-full max-w-[360px]" />
+          {(t.cifras.length > 0 || videoLateral) && (
+            <aside>
+              {t.cifras.length > 0 && (
+                <dl className="border-t border-violeta">
+                  {t.cifras.map((c) => (
+                    <div key={c.etiqueta} className="flex flex-col-reverse border-b border-filete py-6">
+                      <dt className="mt-2 text-[15px] leading-[1.5]">{c.etiqueta}</dt>
+                      <dd className="cifra text-[40px]">{c.valor}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              {videoLateral && (
+                <Video src={t.video!} titulo={t.videoTitulo ?? t.titulo} className="mt-10 aspect-9/16 w-full max-w-[320px]" />
+              )}
+            </aside>
           )}
         </div>
 
-        {t.cita && (
-          <figure className="ancho seccion">
-            <blockquote className="titular lg:text-[94px]">“{t.cita}”</blockquote>
-            <figcaption className="mt-8">
-              {SITIO.nombre}
-              {t.citaFecha && `, ${t.citaFecha}`}
-            </figcaption>
-          </figure>
-        )}
-
         {t.grafico === "informes" && (
-          <div className="ancho pb-24">
+          <div className="ancho pb-16">
             <GraficoInformes />
           </div>
         )}
 
         {t.galeria.length > 0 && (
-          <section className="gap-0 sm:columns-2" aria-label="Fotos">
+          <section className="ancho gap-5 pb-16 sm:columns-2" aria-label="Fotos">
             {t.galeria.map((f) => (
-              <Image key={f.src} src={f.src} alt={f.alt} width={1200} height={900} sizes="(max-width: 640px) 100vw, 50vw" className="h-auto w-full break-inside-avoid" />
+              <Image key={f.src} src={f.src} alt={f.alt} width={1200} height={900} sizes="(max-width: 640px) 100vw, 590px" className="mb-5 h-auto w-full break-inside-avoid rounded-[4px]" />
             ))}
           </section>
         )}
 
-        <div className="ancho">
+        <div className="ancho pb-16">
           <CompartirNota titulo={t.titulo} url={`${SITIO.url}/trabajo/${t.slug}`} />
         </div>
       </article>
 
-      <section className="ancho seccion">
-        <h2 className="parrafo mb-10 font-bold">Seguí recorriendo el año.</h2>
-        <ListaTrabajos trabajos={siguientes} />
+      <section className="bg-bruma">
+        <div className="ancho seccion">
+          <h2 className="titulo-2 mb-10">Otros temas</h2>
+          <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+            {siguientes.map((x) => (
+              <FichaTrabajo key={x.slug} trabajo={x} />
+            ))}
+          </div>
+        </div>
       </section>
     </>
   );

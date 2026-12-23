@@ -5,24 +5,19 @@ export function GraficoInformes() {
   const maximo = INFORMES[0].cantidad;
   return (
     <figure>
-      <figcaption className="text-[30px] font-bold leading-[1.2]">Pedidos de informes en 2026, por bloque</figcaption>
-      <ul className="mt-8 space-y-3">
+      <figcaption className="titulo-3">Pedidos de informes en 2026, por bloque</figcaption>
+      <ul className="mt-6 space-y-2.5 text-[15px]">
         {INFORMES.map((x, i) => (
-          <li key={x.bloque} className="grid grid-cols-[minmax(0,1fr)] items-center gap-x-5 gap-y-1 sm:grid-cols-[220px_minmax(0,1fr)]">
-            <span className={`${i ? "" : "font-bold"}`}>{x.bloque}</span>
+          <li key={x.bloque} className="grid grid-cols-[130px_minmax(0,1fr)] items-center gap-4 sm:grid-cols-[170px_minmax(0,1fr)]">
+            <span className={`leading-tight ${i ? "" : "font-bold text-tinta"}`}>{x.bloque}</span>
             <span className="flex items-center gap-3">
-              <span
-                className={`h-9 ${i ? "bg-chicle" : "bg-magenta"}`}
-                style={{ width: `${(x.cantidad / maximo) * 85}%`, minWidth: 3 }}
-              />
-              <span className={`font-bold tabular-nums`}>{x.cantidad}</span>
+              <span className={`h-6 ${i ? "bg-[#c3b9d0]" : "bg-violeta"}`} style={{ width: `${(x.cantidad / maximo) * 84}%`, minWidth: 3 }} />
+              <span className={`tabular-nums ${i ? "" : "font-bold text-tinta"}`}>{x.cantidad}</span>
             </span>
           </li>
         ))}
       </ul>
-      <p className="rotulo mt-8">
-        Sobre 289 pedidos de toda la Cámara. Fuente: Informe de Gestión Legislativa 2026 del bloque.
-      </p>
+      <p className="nota mt-6">Sobre 289 pedidos de toda la Cámara. Fuente: Informe de Gestión Legislativa 2026 del bloque.</p>
     </figure>
   );
 }

@@ -94,8 +94,8 @@ export default async function PaginaNota({
       />
 
       <article>
-        <header className="ancho pb-14 pt-32">
-          <p className="rotulo">
+        <header className="ancho pb-12 pt-16">
+          <p className="nota font-medium">
             <Link href={`/categoria/${noticia.categoria}`} className="enlace">
               {noticia.categoriaNombre}
             </Link>
@@ -103,20 +103,20 @@ export default async function PaginaNota({
               {noticia.fechaLegible}
             </time>
           </p>
-          <h1 className="titular mt-4 lg:text-[94px]">{noticia.titulo}</h1>
-          {noticia.bajada && <p className="parrafo mt-8">{noticia.bajada}</p>}
+          <h1 className="titulo-1 mt-5 max-w-[18em] text-tinta lg:text-[54px]">{noticia.titulo}</h1>
+          {noticia.bajada && <p className="bajada mt-6">{noticia.bajada}</p>}
         </header>
 
         {noticia.imagen && (
-          <figure>
-            <div className="relative aspect-4/3 max-h-[90svh] w-full sm:aspect-16/9">
-              <Image src={noticia.imagen} alt={noticia.imagenAlt ?? noticia.titulo} fill sizes="100vw" priority className="object-cover" />
+          <figure className="ancho">
+            <div className="relative aspect-16/9 overflow-hidden rounded-[4px]">
+              <Image src={noticia.imagen} alt={noticia.imagenAlt ?? noticia.titulo} fill sizes="(max-width: 1280px) 100vw, 1200px" priority className="object-cover" />
             </div>
-            {noticia.credito && <figcaption className="ancho rotulo mt-3">{noticia.credito}</figcaption>}
+            {noticia.credito && <figcaption className="nota font-medium mt-3">{noticia.credito}</figcaption>}
           </figure>
         )}
 
-        <div className="ancho py-20">
+        <div className="ancho py-14">
           <div className="cuerpo" dangerouslySetInnerHTML={{ __html: noticia.contenidoHtml }} />
           <CompartirNota titulo={noticia.titulo} url={url} />
         </div>
@@ -124,8 +124,8 @@ export default async function PaginaNota({
 
       {relacionadas.length > 0 && (
         <section className="ancho seccion">
-          <h2 className="titular mb-8">Seguí leyendo</h2>
-          <div>
+          <h2 className="titulo-2 mb-10">Seguí leyendo</h2>
+          <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {relacionadas.map((n) => (
               <TarjetaNoticia key={n.slug} noticia={n} />
             ))}

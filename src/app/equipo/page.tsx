@@ -16,38 +16,41 @@ export default function Equipo() {
         Cada área tiene un responsable con nombre y apellido.
       </CabeceraPagina>
 
-      <div className="relative aspect-4/3 max-h-[92svh] w-full sm:aspect-16/9">
-        <Image src="/trabajo/mesa-politica.webp" alt="La Mesa Política de La Libertad Avanza Misiones" fill priority sizes="100vw" className="object-cover object-[50%_55%]" />
-      </div>
-
-      <section className="ancho seccion">
-        <h2 className="titular">Mesa Política</h2>
-        <dl className="mt-12">
+      <section className="ancho seccion grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <h2 className="titulo-2">Mesa Política</h2>
+          <div className="relative mt-8 aspect-3/2 overflow-hidden rounded-[4px]">
+            <Image src="/trabajo/mesa-politica.webp" alt="La Mesa Política de La Libertad Avanza Misiones" fill priority sizes="(max-width: 1024px) 100vw, 600px" className="object-cover" />
+          </div>
+        </div>
+        <dl className="border-t border-violeta">
           {MESA_POLITICA.map((m) => (
-            <div key={m.nombre} className="grid gap-1 border-t-2 border-crema py-4 sm:grid-cols-[1fr_2fr]">
-              <dt>{m.area}</dt>
-              <dd className="text-[24px] font-bold leading-[1.2]">{m.nombre}</dd>
+            <div key={m.nombre} className="flex items-baseline justify-between gap-6 border-b border-filete py-3">
+              <dt className="text-[15px]">{m.area}</dt>
+              <dd className="text-right font-semibold text-tinta">{m.nombre}</dd>
             </div>
           ))}
         </dl>
       </section>
 
-      {PERFILES.map((p, i) => (
-        <article key={p.nombre} className="grid items-end lg:grid-cols-2">
-          <div className={`relative aspect-4/5 max-h-[100svh] w-full ${i % 2 ? "lg:order-last" : ""}`}>
-            <Image src={p.imagen} alt={p.nombre} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover object-top" />
-          </div>
-          <div className="px-[clamp(20px,3.5vw,50px)] py-12">
-            <p className="font-bold">{p.cargo}</p>
-            <h2 className="titular my-5">{p.nombre}</h2>
-            <p className="parrafo">{p.texto}</p>
-          </div>
-        </article>
-      ))}
+      <section className="bg-bruma">
+        <div className="ancho seccion grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          {PERFILES.map((p) => (
+            <article key={p.nombre}>
+              <div className="relative aspect-4/5 overflow-hidden rounded-[4px]">
+                <Image src={p.imagen} alt={p.nombre} fill sizes="(max-width: 640px) 100vw, 390px" className="object-cover object-top" />
+              </div>
+              <h2 className="titulo-3 mt-6">{p.nombre}</h2>
+              <p className="nota mt-1 font-medium text-uva">{p.cargo}</p>
+              <p className="mt-3 text-[16px] leading-[1.55]">{p.texto}</p>
+            </article>
+          ))}
+        </div>
+      </section>
 
       <section className="ancho seccion">
-        <h2 className="titular">En los concejos</h2>
-        <p className="parrafo mt-8">
+        <h2 className="titulo-2">En los concejos</h2>
+        <p className="bajada mt-6">
           Santiago Horianski y Pablo Argañaraz en Posadas, Omar Gómez en Puerto Iguazú y Silvia Lutz en Colonia Wanda.
         </p>
       </section>

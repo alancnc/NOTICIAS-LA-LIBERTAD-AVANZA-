@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { NAVEGACION, SITIO } from "@/lib/config";
+import { Logo } from "./Logo";
 
 const REDES = [
   { nombre: "Instagram", href: SITIO.redes.instagram, d: "M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1Zm0 3.9a5.9 5.9 0 1 0 0 11.8 5.9 5.9 0 0 0 0-11.8Zm0 9.7a3.8 3.8 0 1 1 0-7.6 3.8 3.8 0 0 1 0 7.6Zm7.5-9.9a1.4 1.4 0 1 1-2.8 0 1.4 1.4 0 0 1 2.8 0Z" },
@@ -7,22 +8,22 @@ const REDES = [
   { nombre: "WhatsApp", href: SITIO.redes.whatsapp, d: "M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5C10 9 9.5 7.7 9.3 7.2c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.2.3-1 1-1 2.3 0 1.4 1 2.7 1.1 2.9.1.2 2 3 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3ZM12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Z" },
 ];
 
-/** Cierre en verde bosque. */
 export function PiePagina() {
   return (
-    <footer className="bg-bosque text-[16px] text-tiza">
+    <footer className="bg-noche text-[15px] text-white/80">
       <div className="ancho py-16">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <p className="titular-chico text-tiza">{SITIO.nombre}</p>
-            <p className="mt-1">{SITIO.rol}</p>
+            <Logo claro className="h-[64px] w-auto" />
+            <p className="mt-6 font-bold text-white">{SITIO.nombre}</p>
+            <p>{SITIO.rol}</p>
           </div>
           <nav aria-label="Pie de página">
-            <h2 className="font-bold">El sitio</h2>
+            <h2 className="font-bold text-white">El sitio</h2>
             <ul className="mt-2">
               {NAVEGACION.slice(1).map((e) => (
                 <li key={e.href}>
-                  <Link href={e.href} className="inline-block py-1 hover:underline">
+                  <Link href={e.href} className="inline-block py-1 hover:text-white hover:underline">
                     {e.etiqueta}
                   </Link>
                 </li>
@@ -30,17 +31,17 @@ export function PiePagina() {
             </ul>
           </nav>
           <div>
-            <h2 className="font-bold">Contacto</h2>
+            <h2 className="font-bold text-white">Contacto</h2>
             <ul className="mt-2">
-              <li><a className="inline-block py-1 hover:underline" href={`mailto:${SITIO.email}`}>{SITIO.email}</a></li>
-              <li><a className="inline-block py-1 hover:underline" href={SITIO.redes.whatsapp}>{SITIO.telefono}</a></li>
-              <li><a className="inline-block py-1 hover:underline" href={SITIO.redes.grupoWhatsapp}>Grupo de WhatsApp</a></li>
-              <li><a className="inline-block py-1 hover:underline" href="/rss.xml">RSS</a></li>
+              <li><a className="inline-block py-1 hover:text-white hover:underline" href={`mailto:${SITIO.email}`}>{SITIO.email}</a></li>
+              <li><a className="inline-block py-1 hover:text-white hover:underline" href={SITIO.redes.whatsapp}>{SITIO.telefono}</a></li>
+              <li><a className="inline-block py-1 hover:text-white hover:underline" href={SITIO.redes.grupoWhatsapp}>Grupo de WhatsApp</a></li>
+              <li><a className="inline-block py-1 hover:text-white hover:underline" href="/rss.xml">RSS</a></li>
             </ul>
           </div>
           <div className="-ml-3 flex lg:justify-end">
             {REDES.map((red) => (
-              <a key={red.nombre} href={red.href} target="_blank" rel="noopener noreferrer" aria-label={red.nombre} className="grid size-11 place-items-center hover:text-chicle">
+              <a key={red.nombre} href={red.href} target="_blank" rel="noopener noreferrer" aria-label={red.nombre} className="grid size-11 place-items-center hover:text-white">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d={red.d} />
                 </svg>
@@ -48,7 +49,7 @@ export function PiePagina() {
             ))}
           </div>
         </div>
-        <p className="mt-10 border-t border-tiza/25 pt-6 text-[14px]">
+        <p className="mt-10 border-t border-white/15 pt-6 text-[14px]">
           © {new Date().getFullYear()} {SITIO.nombre}. {SITIO.provincia}, Argentina.
         </p>
       </div>

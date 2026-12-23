@@ -25,41 +25,42 @@ export default function Trayectoria() {
         Emprendedor, diputado provincial y presidente de La Libertad Avanza en Misiones.
       </CabeceraPagina>
 
-      <div className="grid lg:grid-cols-2">
-        <div className="relative aspect-4/5 max-h-[100svh] w-full">
-          <Image src="/trabajo/retrato.webp" alt="Adrián Núñez habla frente a un micrófono" fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover object-top" />
+      <section className="ancho seccion grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+        <div className="relative aspect-4/5 overflow-hidden rounded-[4px]">
+          <Image src="/trabajo/retrato.webp" alt="Adrián Núñez habla frente a un micrófono" fill priority sizes="(max-width: 1024px) 100vw, 600px" className="object-cover object-top" />
         </div>
-        <dl className="flex flex-col justify-end gap-10 px-[clamp(20px,3.5vw,50px)] py-14 lg:pb-0">
-          {ROLES.map((r) => (
-            <div key={r.cargo} className="flex flex-col-reverse">
-              <dt className="titular-chico lg:text-[min(6vw,86px)]">{r.cargo}</dt>
-              <dd className="mb-1">{r.donde}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-
-      <figure className="ancho seccion">
-        <blockquote className="titular lg:text-[94px]">
-          “Hay provincias como Misiones que se han encerrado…”
-        </blockquote>
-        <figcaption className="parrafo mt-8">
-          “…han generado un sistema político y uno económico que no favorecen el desarrollo del sector privado.” Adrián Núñez, 13 de noviembre de 2026.
-        </figcaption>
-      </figure>
-
-      <section className="grid items-end lg:grid-cols-2">
-        <div className="relative aspect-square max-h-[100svh] w-full lg:order-last">
-          <Image src="/trabajo/medalla.webp" alt="Medalla del embajador argentino en Estados Unidos" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover object-[50%_72%]" />
+        <div>
+          <dl className="border-t border-violeta">
+            {ROLES.map((r) => (
+              <div key={r.cargo} className="border-b border-filete py-6">
+                <dt className="titulo-3">{r.cargo}</dt>
+                <dd className="mt-1">{r.donde}</dd>
+              </div>
+            ))}
+          </dl>
+          <figure className="mt-12">
+            <blockquote className="text-[clamp(20px,1.9vw,24px)] font-semibold leading-[1.45] tracking-[-0.01em] text-violeta">
+              “Hay provincias como Misiones que se han encerrado, han generado un sistema político y uno económico que no favorecen el desarrollo del sector privado.”
+            </blockquote>
+            <figcaption className="nota mt-4">Adrián Núñez, 13 de noviembre de 2026</figcaption>
+          </figure>
         </div>
-        <div className="px-[clamp(20px,3.5vw,50px)] py-14 lg:pb-0">
-          <h2 className="titular lg:text-[min(8vw,116px)]">Reconocido en Washington</h2>
-          <p className="parrafo mt-8">
-            En noviembre recibió la medalla del embajador argentino en Estados Unidos por su recorrido como emprendedor.
-          </p>
-          <Link href="/trabajo/washington" className="enlace mt-6 inline-block">
-            Cómo fue el viaje
-          </Link>
+      </section>
+
+      <section className="bg-bruma">
+        <div className="ancho seccion grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <h2 className="titulo-2">Reconocido en Washington</h2>
+            <p className="bajada mt-6">
+              En noviembre recibió la medalla del embajador argentino en Estados Unidos por su recorrido como emprendedor.
+            </p>
+            <Link href="/trabajo/washington" className="boton mt-8">
+              Cómo fue el viaje
+            </Link>
+          </div>
+          <div className="relative aspect-3/2 overflow-hidden rounded-[4px]">
+            <Image src="/trabajo/medalla.webp" alt="Medalla del embajador argentino en Estados Unidos" fill sizes="(max-width: 1024px) 100vw, 600px" className="object-cover object-[50%_72%]" />
+          </div>
         </div>
       </section>
       <Sumate />

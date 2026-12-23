@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FichaTrabajo } from "@/components/FichaTrabajo";
 import { GraficoInformes } from "@/components/GraficoInformes";
-import { ListaTrabajos } from "@/components/ListaTrabajos";
+import { Aguila, Sierras } from "@/components/Logo";
 import { MapaTerritorio } from "@/components/MapaTerritorio";
 import { MesAMes } from "@/components/MesAMes";
 import { Resultados } from "@/components/Resultados";
@@ -11,113 +12,130 @@ import { CASOS, CIFRAS, MESES } from "@/lib/anuario";
 import { SITIO } from "@/lib/config";
 import { obtenerTrabajos } from "@/lib/trabajo";
 
-/** Foto a sangre, sin marco ni esquinas redondeadas. */
-function Lamina({ src, alt, posicion }: { src: string; alt: string; posicion?: string }) {
-  return (
-    <div className="relative aspect-4/3 max-h-[92svh] w-full sm:aspect-16/9">
-      <Image src={src} alt={alt} fill sizes="100vw" className="object-cover" style={{ objectPosition: posicion }} />
-    </div>
-  );
-}
-
 export default function Inicio() {
+  const trabajos = obtenerTrabajos();
+
   return (
     <>
-      {/* Tapa: el titular atrás, Adrián adelante */}
-      <section className="relative flex min-h-[max(100svh,560px)] flex-col justify-between overflow-hidden lg:min-h-[max(100svh,720px)]">
-        <h1 className="ancho pt-24 font-display text-[16.4vw] uppercase leading-[1.06] text-magenta sm:text-[min(10.6vw,153px)] lg:pt-[82px] lg:text-[min(10.6vw,153px,17svh)]">
-          Marcamos <br className="sm:hidden" />
-          el pulso <br />
-          político <br className="sm:hidden" />
-          de Misiones
-        </h1>
-        <Image
-          src="/trabajo/adrian-recorte.webp"
-          alt="Adrián Núñez, de perfil, habla en una entrevista"
-          width={1095}
-          height={951}
-          priority
-          sizes="(max-width: 1024px) 110vw, 900px"
-          className="relative -mt-[7vw] ml-auto w-[104%] max-w-none sm:w-[80%] lg:absolute lg:bottom-0 lg:left-[17%] lg:m-0 lg:h-[61svh] lg:min-h-[420px] lg:w-auto"
-        />
-        <div className="ancho order-last bg-tiza py-8 lg:absolute lg:bottom-0 lg:right-0 lg:w-[24%] lg:min-w-[300px] lg:bg-transparent lg:pb-10 lg:pl-0">
-          <p className="font-bold">{SITIO.nombre}</p>
-          <p>{SITIO.rol}.</p>
-          <Link href="/trabajo" className="boton mt-5">
-            Ver el trabajo {SITIO.anio}
-          </Link>
+      <section className="grid bg-violeta text-white lg:min-h-[540px] xl:min-h-[min(calc(100svh-77px),700px)] lg:grid-cols-2">
+        <div className="relative flex flex-col items-start justify-center overflow-hidden px-[clamp(20px,4vw,40px)] pb-24 pt-14 lg:py-20 lg:pl-[max(40px,calc((100vw-1280px)/2+40px))] lg:pr-14">
+          <Aguila className="-bottom-16 -right-24 h-[105%] w-auto max-w-none" />
+          <Sierras className="text-uva" />
+          <h1 className="titulo-1 relative">Marcamos el pulso político de Misiones</h1>
+          <p className="bajada relative mt-7 text-white/85">
+            {SITIO.nombre}, diputado provincial y presidente de La Libertad Avanza Misiones. Este es el trabajo de {SITIO.anio}.
+          </p>
+          <div className="relative mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <Link href="/trabajo" className="boton-claro">
+              Ver el trabajo {SITIO.anio}
+            </Link>
+            <Link href="/trayectoria" className="font-semibold underline decoration-malva underline-offset-[6px] hover:decoration-white">
+              Conocé a Adrián
+            </Link>
+          </div>
+        </div>
+        <div className="relative order-first aspect-5/4 lg:order-last lg:aspect-auto">
+          <Image
+            src="/trabajo/adrian-banca.webp"
+            alt="Adrián Núñez en su banca de la Cámara de Representantes, con el cartel No a la Ley de Lemas"
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover object-[62%_30%] xl:object-[88%_30%]"
+          />
         </div>
       </section>
 
-      {/* El año en números: un golpe por línea */}
       <section className="ancho seccion">
-        <h2 className="parrafo mb-14 font-bold">Un año entero de trabajo, en seis números.</h2>
-        <dl className="space-y-10 lg:space-y-4">
-          {CIFRAS.map((c, i) => (
-            <div
-              key={c.etiqueta}
-              className={`flex flex-col-reverse items-start lg:flex-row-reverse lg:items-end lg:justify-end lg:gap-8 ${["", "lg:pl-[22%]", "lg:pl-[8%]", "lg:pl-[30%]", "", "lg:pl-[42%]"][i]}`}
-            >
-              <dt className="max-w-[22ch] text-[20px] leading-[1.25] lg:pb-7">{c.etiqueta}</dt>
-              <dd className={`gigante whitespace-nowrap ${i % 2 ? "text-algodon" : ""}`}>{c.valor}</dd>
+        <h2 className="titulo-2 max-w-[17em]">Cuatro bancas sobre cuarenta. Un año entero de trabajo.</h2>
+        <dl className="mt-12 grid grid-cols-2 border-t border-violeta lg:grid-cols-3">
+          {CIFRAS.map((c) => (
+            <div key={c.etiqueta} className="flex flex-col-reverse justify-end border-b border-filete py-8 pr-5 even:border-l even:pl-5 sm:even:pl-8 lg:border-l lg:pl-8 lg:[&:nth-child(3n+1)]:border-l-0 lg:[&:nth-child(3n+1)]:pl-0">
+              <dt className="mt-3 max-w-[20em] text-[15px] leading-[1.5] sm:text-[16px]">{c.etiqueta}</dt>
+              <dd className="cifra">{c.valor}</dd>
             </div>
           ))}
         </dl>
-        <div className="mt-28">
+      </section>
+
+      <section className="bg-bruma">
+        <div className="ancho seccion grid gap-12 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-20">
+          <div>
+            <h2 className="titulo-2">Chau Ley de Lemas</h2>
+            <p className="bajada mt-6">
+              El Concejo de Posadas la derogó con nuestros votos y un juzgado suspendió la ordenanza. Estamos en la calle juntando firmas para que gane el que tiene más votos.
+            </p>
+            <Link href="/trabajo/ley-de-lemas" className="boton mt-8">
+              Conocé el proyecto
+            </Link>
+            <div className="relative mt-12 aspect-16/9 overflow-hidden rounded-[4px]">
+              <Image src="/trabajo/firmas-equipo.webp" alt="El equipo junta firmas contra la Ley de Lemas en Posadas" fill sizes="(max-width: 1024px) 100vw, 780px" className="object-cover object-[50%_62%]" />
+            </div>
+          </div>
+          <Video src="/video/firmas-ley-de-lemas" titulo="Junta de firmas contra la suspensión de la ordenanza" className="aspect-9/16 w-full max-w-[340px] self-end object-cover" />
+        </div>
+      </section>
+
+      <section className="ancho seccion">
+        <h2 className="titulo-2 mb-12">Lo dijimos. Pasó.</h2>
+        <Resultados casos={CASOS} />
+      </section>
+
+      <section className="ancho pb-[clamp(64px,8vw,112px)]">
+        <div className="grid gap-12 border-t border-filete pt-[clamp(64px,8vw,112px)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+          <div>
+            <h2 className="titulo-2">Cuatro de cada diez pedidos de informes son nuestros</h2>
+            <p className="bajada mt-6">
+              Preguntar por escrito, con expediente y con firma, es la forma de controlar en qué se gasta la plata de los misioneros.
+            </p>
+            <Link href="/trabajo/gestion-legislativa" className="enlace mt-6 inline-block">
+              La gestión en números
+            </Link>
+          </div>
           <GraficoInformes />
         </div>
       </section>
 
-      <Lamina src="/trabajo/firmas-equipo.webp" alt="El equipo junta firmas contra la Ley de Lemas en Posadas" posicion="50% 62%" />
-      <section className="ancho seccion grid gap-14 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <div>
-          <h2 className="gigante">
-            Chau Ley <br />
-            de Lemas
-          </h2>
-          <p className="parrafo mt-10">
-            El Concejo de Posadas la derogó con nuestros votos. Un juzgado suspendió la ordenanza. Salimos a la calle a juntar firmas para que gane el que tiene más votos.
-          </p>
-          <Link href="/trabajo/ley-de-lemas" className="enlace mt-6 inline-block">
-            La pelea completa
-          </Link>
+      <section className="bg-bruma">
+        <div className="ancho seccion">
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+            <h2 className="titulo-2">Los temas del año</h2>
+            <Link href="/trabajo" className="enlace">
+              Ver los {trabajos.length} temas
+            </Link>
+          </div>
+          <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+            {trabajos.slice(1, 7).map((t) => (
+              <FichaTrabajo key={t.slug} trabajo={t} />
+            ))}
+          </div>
         </div>
-        <Video src="/video/firmas-ley-de-lemas" titulo="Junta de firmas contra la suspensión de la ordenanza" className="aspect-9/16 w-full max-w-[360px] self-end" />
       </section>
 
       <section className="ancho seccion">
-        <h2 className="gigante">
-          Lo dijimos. <br />
-          <span className="text-algodon">Pasó.</span>
-        </h2>
-        <Resultados casos={CASOS} />
-      </section>
-
-      <Lamina src="/trabajo/ruta.webp" alt="Adrián Núñez habla por teléfono al costado de una ruta" posicion="50% 33%" />
-      <section className="ancho seccion">
-        <h2 className="parrafo mb-14 font-bold">Todos los temas del año.</h2>
-        <ListaTrabajos trabajos={obtenerTrabajos()} />
-      </section>
-
-      <section className="pb-[clamp(60px,9vw,140px)]">
-        <div className="ancho mb-8">
-          <h2 className="parrafo font-bold">El año, mes a mes.</h2>
-        </div>
+        <h2 className="titulo-2 mb-8">El año, mes a mes</h2>
         <MesAMes meses={MESES} />
       </section>
 
-      <section className="ancho seccion">
-        <h2 className="gigante">
-          Presentes en <br />
-          74 municipios
-        </h2>
-        <p className="parrafo mb-16 mt-10">
-          276 referentes y una red de 5.052 misioneros. Elegí tu departamento y mirá cuántos hay cerca tuyo.
-        </p>
-        <MapaTerritorio />
+      <section className="bg-violeta text-white">
+        <div className="ancho seccion">
+          <h2 className="titulo-2 text-white">Presentes en 74 municipios</h2>
+          <p className="bajada mb-12 mt-6 text-white/85">
+            276 referentes y una red de 5.052 misioneros. Elegí tu departamento y mirá cuántos hay cerca tuyo.
+          </p>
+          <MapaTerritorio />
+        </div>
       </section>
 
-      <Lamina src="/trabajo/militancia.webp" alt="Dirigentes y militantes de La Libertad Avanza Misiones" />
+      <section className="ancho seccion">
+        <h2 className="titulo-2 mb-12">Misiones, fuera de Misiones</h2>
+        <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2">
+          {trabajos.filter((t) => t.slug === "washington" || t.slug === "congreso-corrientes").map((t) => (
+            <FichaTrabajo key={t.slug} trabajo={t} />
+          ))}
+        </div>
+      </section>
+
       <Sumate />
     </>
   );
