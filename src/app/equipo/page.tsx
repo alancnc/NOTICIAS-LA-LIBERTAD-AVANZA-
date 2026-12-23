@@ -47,13 +47,6 @@ export default function Equipo() {
           ))}
         </div>
       </section>
-
-      <section className="ancho seccion">
-        <h2 className="titulo-2">En los concejos</h2>
-        <p className="bajada mt-6">
-          Santiago Horianski y Pablo Argañaraz en Posadas, Omar Gómez en Puerto Iguazú y Silvia Lutz en Colonia Wanda.
-        </p>
-      </section>
       <Sumate />
     </>
   );
