@@ -7,7 +7,7 @@ export function Logo({ claro = false, className = "" }: { claro?: boolean; class
       src={claro ? "/logo-lla-blanco.png" : "/logo-lla-violeta.png"}
       alt="La Libertad Avanza Misiones"
       width={700}
-      height={347}
+      height={344}
       priority={!claro}
       sizes="140px"
       className={className}
