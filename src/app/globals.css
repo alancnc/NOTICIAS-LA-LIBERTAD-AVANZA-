@@ -159,20 +159,6 @@ body {
     border-color: var(--color-violeta);
     color: #fff;
   }
-  .sobre-violeta .opcion {
-    background: transparent;
-    border-color: var(--color-uva);
-    color: #fff;
-  }
-  .sobre-violeta .opcion:hover {
-    border-color: #fff;
-  }
-  .sobre-violeta .opcion[aria-pressed="true"] {
-    background: #fff;
-    border-color: #fff;
-    color: var(--color-violeta);
-  }
-
   .estado {
     display: inline-block;
     border-radius: 4px;
@@ -182,6 +168,19 @@ body {
     font-size: 13px;
     font-weight: 600;
     line-height: 20px;
+  }
+
+  /* Ondas que recorren el mapa de la provincia */
+  .pulso {
+    stroke-width: 5;
+    vector-effect: non-scaling-stroke;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulso 5s cubic-bezier(0.3, 0.4, 0.6, 1) infinite;
+  }
+  .pulso-eco {
+    stroke-width: 2;
+    animation-delay: 0.35s;
   }
 
   /* Texto largo generado desde Markdown */
@@ -258,7 +257,22 @@ body {
   }
 }
 
+@keyframes pulso {
+  from {
+    transform: scale(0);
+    opacity: 0.9;
+  }
+  80%,
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .pulso {
+    display: none;
+  }
   *,
   *::before,
   *::after {

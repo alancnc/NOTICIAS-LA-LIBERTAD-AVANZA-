@@ -7,7 +7,7 @@ export const CIFRAS: Cifra[] = [
   { valor: "+700", etiqueta: "dirigentes reunidos en octubre por una sola ley" },
   { valor: "+2.000", etiqueta: "inscriptos en la Escuela de Dirigentes" },
   { valor: "16", etiqueta: "empresas del Estado que serán auditadas desde enero de 2027" },
-  { valor: "74", etiqueta: "municipios con referente propio" },
+  { valor: "74", etiqueta: "municipios con presencia de nuestro espacio" },
 ];
 
 /** Pedidos de informes de 2026, por bloque. Total de la Cámara: 289. */

@@ -54,13 +54,12 @@ portada, en `/trabajo` y en su propia página. Obligatorios: `orden`, `titulo`,
 `.mp4` y `.jpg`), `videoTitulo`, `videoHorizontal`, `enlace`, `enlaceTexto`, `grafico`.
 
 Las cifras de portada, la cronología, los casos y el equipo están en
-`src/lib/anuario.ts`; los referentes por municipio, en `src/lib/territorio.ts`.
+`src/lib/anuario.ts`.
 
 ## Pendiente de completar
 
 - **Biografía** de Adrián en `src/app/trayectoria/page.tsx`.
 - **Redes y correo**: hoy son los del espacio en Misiones.
-- **Municipios**: falta el detalle de algunos con referente (`src/lib/territorio.ts`).
 - **Novedades de muestra**: seis notas de `content/noticias/` son textos de
   ejemplo y están como `borrador: true`.
 

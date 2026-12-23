@@ -3,7 +3,7 @@ import Link from "next/link";
 import { FichaTrabajo } from "@/components/FichaTrabajo";
 import { GraficoInformes } from "@/components/GraficoInformes";
 import { Aguila, Sierras } from "@/components/Logo";
-import { MapaTerritorio } from "@/components/MapaTerritorio";
+import { MapaPresencia } from "@/components/MapaPresencia";
 import { MesAMes } from "@/components/MesAMes";
 import { Resultados } from "@/components/Resultados";
 import { Sumate } from "@/components/ui";
@@ -119,11 +119,14 @@ export default function Inicio() {
 
       <section className="bg-violeta text-white">
         <div className="ancho seccion">
-          <h2 className="titulo-2 text-white">Presentes en 74 municipios</h2>
-          <p className="bajada mb-12 mt-6 text-white/85">
-            276 referentes y una red de 5.052 misioneros. Elegí tu departamento y mirá cuántos hay cerca tuyo.
-          </p>
-          <MapaTerritorio />
+          <MapaPresencia>
+            <p className="bajada mt-6 text-white/85">
+              La Libertad Avanza está en los 17 departamentos de Misiones, de Puerto Iguazú a Apóstoles. También cerca tuyo.
+            </p>
+            <Link href="/contacto" className="boton-claro mt-8">
+              Sumate en tu municipio
+            </Link>
+          </MapaPresencia>
         </div>
       </section>
 
