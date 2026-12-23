@@ -14,7 +14,7 @@ export const SITIO = {
   descripcion:
     "El trabajo de Adrián Núñez durante 2026: proyectos, sesiones, recorridas y resultados de La Libertad Avanza en Misiones.",
   // Cambiar por el dominio propio una vez configurado en Vercel.
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://adriannunez.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://noticias-la-libertad-avanza.vercel.app",
   idioma: "es-AR",
   locale: "es_AR",
   // PENDIENTE: reemplazar por su correo de contacto personal si tiene uno.
