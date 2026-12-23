@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Las skills de Claude no son parte del sitio: no generan estilos. */
+@source not "../../.claude";
 
 /* ============================================================
    Identidad de La Libertad Avanza Misiones, tomada del Anuario
