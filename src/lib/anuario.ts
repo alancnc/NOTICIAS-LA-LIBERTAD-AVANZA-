@@ -165,11 +165,10 @@ export const MESES: Mes[] = [
   },
   {
     mes: "Noviembre",
-    imagen: "/trabajo/corrientes-equipo.webp",
-    imagenAlt: "El equipo en el Congreso de Economía Regional, en Corrientes",
+    imagen: "/trabajo/departamento-de-estado.webp",
+    imagenAlt: "Adrián Núñez en el Departamento de Estado de los Estados Unidos",
     hechos: [
       { dia: "19", texto: "El Concejo de Posadas deroga la adhesión a la Ley de Lemas.", trabajo: "ley-de-lemas" },
-      { dia: "26", texto: "Congreso de Economía Regional en Corrientes.", trabajo: "congreso-corrientes" },
       { dia: "27", texto: "Congreso provincial de la juventud.", trabajo: "juventud-y-universidad" },
       { texto: "Agenda en Washington por los productores yerbateros.", trabajo: "washington" },
     ],

@@ -127,12 +127,18 @@ export default function Inicio() {
         </div>
       </section>
 
-      <section className="ancho seccion">
-        <h2 className="titulo-2 mb-12">Misiones, fuera de Misiones</h2>
-        <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2">
-          {trabajos.filter((t) => t.slug === "washington" || t.slug === "congreso-corrientes").map((t) => (
-            <FichaTrabajo key={t.slug} trabajo={t} />
-          ))}
+      <section className="ancho seccion grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+        <div>
+          <h2 className="titulo-2">Los yerbateros, en la mesa de Washington</h2>
+          <p className="bajada mt-6">
+            Adrián viajó a buscar financiamiento internacional para los pequeños productores de la provincia.
+          </p>
+          <Link href="/trabajo/washington" className="boton mt-8">
+            Cómo fue el viaje
+          </Link>
+        </div>
+        <div className="relative aspect-3/2 overflow-hidden rounded-[4px]">
+          <Image src="/trabajo/departamento-de-estado.webp" alt="Adrián Núñez en el Departamento de Estado de los Estados Unidos" fill sizes="(max-width: 1024px) 100vw, 600px" className="object-cover object-[50%_55%]" />
         </div>
       </section>
 
