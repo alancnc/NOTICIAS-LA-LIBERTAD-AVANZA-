@@ -33,14 +33,14 @@ export function CompartirNota({
   }
 
   return (
-    <div className="mt-12 flex flex-wrap items-center gap-2 border-t border-control pt-6">
-      <span className="mr-2 font-semibold">Compartir</span>
+    <div className="mt-12 flex flex-wrap items-center gap-2 border-t-2 border-crema pt-6">
+      <span className="mr-2 font-bold">Compartir</span>
       {enlaces.map((e) => (
-        <a key={e.nombre} href={e.href} target="_blank" rel="noopener noreferrer" className="chip">
+        <a key={e.nombre} href={e.href} target="_blank" rel="noopener noreferrer" className="pastilla">
           {e.nombre}
         </a>
       ))}
-      <button type="button" onClick={copiar} className="chip" aria-live="polite">
+      <button type="button" onClick={copiar} className="pastilla" aria-live="polite">
         {copiado ? "Enlace copiado" : "Copiar enlace"}
       </button>
     </div>

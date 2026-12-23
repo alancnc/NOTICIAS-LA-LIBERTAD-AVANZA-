@@ -1,14 +1,8 @@
 import Image from "next/image";
 
-/** Isotipo del espacio. PNG blanco con fondo transparente. */
-export function AguilaLLA({
-  className = "",
-  alt = "",
-}: {
-  className?: string;
-  alt?: string;
-}) {
+/** Isotipo del espacio, en negro. El PNG original es blanco sobre transparente. */
+export function AguilaLLA({ className = "" }: { className?: string }) {
   return (
-    <Image src="/aguila-lla.png" alt={alt} width={719} height={576} className={className} />
+    <Image src="/aguila-lla.png" alt="" width={719} height={576} className={`brightness-0 ${className}`} />
   );
 }

@@ -36,11 +36,11 @@ export default async function PaginaNoticias({
       <CabeceraPagina titulo="Novedades" />
       <div className="ancho pb-24">
       <nav className="flex flex-wrap gap-2" aria-label="Filtrar por sección">
-        <Link href="/noticias" aria-current="page" className="chip">
+        <Link href="/noticias" aria-current="page" className="pastilla">
           Todas
         </Link>
         {CATEGORIAS.filter((c) => conteo.has(c.clave)).map((c) => (
-          <Link key={c.clave} href={`/categoria/${c.clave}`} className="chip">
+          <Link key={c.clave} href={`/categoria/${c.clave}`} className="pastilla">
             {c.nombre}
           </Link>
         ))}
@@ -53,9 +53,9 @@ export default async function PaginaNoticias({
             mensaje="Apenas se publique la primera nota va a aparecer en este listado."
           />
         ) : (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {visibles.map((n, i) => (
-              <TarjetaNoticia key={n.slug} noticia={n} prioridad={i < 3} />
+          <div>
+            {visibles.map((n) => (
+              <TarjetaNoticia key={n.slug} noticia={n} />
             ))}
           </div>
         )}

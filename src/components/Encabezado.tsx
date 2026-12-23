@@ -2,20 +2,25 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NAVEGACION, SITIO } from "@/lib/config";
 import { AguilaLLA } from "./Logo";
 
-/** Barra global de 44px. En la portada no queda fija: ese lugar lo toma la barra local. */
+/** Dos círculos fijos en las esquinas: menú a la izquierda, marca a la derecha. */
 export function Encabezado() {
   const ruta = usePathname();
   const [abierto, setAbierto] = useState(false);
+  const boton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => setAbierto(false), [ruta]);
 
   useEffect(() => {
     if (!abierto) return;
-    const cerrar = (e: KeyboardEvent) => e.key === "Escape" && setAbierto(false);
+    const cerrar = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setAbierto(false);
+      boton.current?.focus();
+    };
     document.body.style.overflow = "hidden";
     addEventListener("keydown", cerrar);
     return () => {
@@ -27,53 +32,46 @@ export function Encabezado() {
   const activa = (href: string) => (href === "/" ? ruta === "/" : ruta.startsWith(href));
 
   return (
-    <header className={`z-50 bg-carbon ${ruta === "/" && !abierto ? "relative" : "sticky top-0"}`}>
-      <div className="ancho flex h-11 items-center justify-between gap-6 text-[12px] leading-none tracking-[-0.12px]">
-        <Link href="/" className="flex h-11 items-center gap-2 text-white/80 hover:text-white">
-          <AguilaLLA className="h-[18px] w-auto" />
-          <span>{SITIO.nombre}</span>
-        </Link>
-
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Principal">
-          {NAVEGACION.slice(1).map((e) => (
-            <Link
-              key={e.href}
-              href={e.href}
-              aria-current={activa(e.href) ? "page" : undefined}
-              className={`flex h-11 items-center transition-colors hover:text-white ${activa(e.href) ? "text-white" : "text-white/80"}`}
-            >
-              {e.etiqueta}
-            </Link>
-          ))}
-        </nav>
-
-        <button
-          type="button"
-          onClick={() => setAbierto(!abierto)}
-          aria-expanded={abierto}
-          aria-label={abierto ? "Cerrar menú" : "Abrir menú"}
-          className="-mr-3 grid size-11 place-items-center text-glifo md:hidden"
-        >
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" aria-hidden="true">
-            <path d={abierto ? "M3.5 3.5l11 11M14.5 3.5l-11 11" : "M2 6h14M2 12h14"} />
-          </svg>
-        </button>
-      </div>
+    <header>
+      <button
+        ref={boton}
+        type="button"
+        onClick={() => setAbierto(!abierto)}
+        aria-expanded={abierto}
+        aria-label={abierto ? "Cerrar menú" : "Abrir menú"}
+        className="circulo fixed left-[clamp(20px,3.5vw,50px)] top-5 z-50 cursor-pointer"
+      >
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+          <path d={abierto ? "M4 4l14 14M18 4 4 18" : "M2 5h18M2 11h18M2 17h18"} />
+        </svg>
+      </button>
 
       {abierto && (
-        <nav className="fixed inset-x-0 bottom-0 top-11 overflow-y-auto bg-carbon px-5 pt-6 md:hidden" aria-label="Menú">
-          {NAVEGACION.map((e) => (
-            <Link
-              key={e.href}
-              href={e.href}
-              onClick={() => setAbierto(false)}
-              className="titular-chico block py-3"
-            >
-              {e.etiqueta}
-            </Link>
-          ))}
+        <nav aria-label="Principal" className="fixed inset-0 z-40 overflow-y-auto bg-tiza">
+          <ul className="ancho flex min-h-full flex-col justify-end pb-10 pt-24">
+            {NAVEGACION.map((e) => (
+              <li key={e.href}>
+                <Link
+                  href={e.href}
+                  onClick={() => setAbierto(false)}
+                  aria-current={activa(e.href) ? "page" : undefined}
+                  className={`titular block w-fit text-[clamp(44px,min(12vw,11.5svh),120px)] transition-colors hover:text-bosque ${activa(e.href) ? "text-bosque" : ""}`}
+                >
+                  {e.etiqueta}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </nav>
       )}
+
+      <Link
+        href="/"
+        aria-label={`${SITIO.nombre}, ir al inicio`}
+        className="circulo fixed right-[clamp(20px,3.5vw,50px)] top-5 z-50"
+      >
+        <AguilaLLA className="h-[25px] w-auto" />
+      </Link>
     </header>
   );
 }

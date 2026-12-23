@@ -16,15 +16,15 @@ export default function Propuestas() {
       <CabeceraPagina titulo="Lo que sigue">
         Cinco temas quedaron abiertos este año. Los vamos a cerrar.
       </CabeceraPagina>
-      <div className="ancho pb-24">
+      <div className="ancho">
         {PROPUESTAS.map((p) => (
-          <section key={p.titulo} className="grid gap-4 border-t border-control py-12 lg:grid-cols-2 lg:gap-16">
+          <section key={p.titulo} className="border-t-2 border-crema py-20">
             <h2 className="titular">{p.titulo}</h2>
-            <div>
-              <p className="text-[21px] font-semibold leading-[1.38]">{p.resumen}</p>
-              <p className="mt-4 text-polar/80">{p.detalle}</p>
+            <div className="mt-8">
+              <p className="parrafo font-bold">{p.resumen}</p>
+              <p className="parrafo mt-4">{p.detalle}</p>
               {p.trabajo && (
-                <Link href={`/trabajo/${p.trabajo}`} className="mas mt-5 inline-block">
+                <Link href={`/trabajo/${p.trabajo}`} className="enlace mt-6 inline-block">
                   Lo que hicimos este año<span className="sr-only">: {p.titulo}</span>
                 </Link>
               )}

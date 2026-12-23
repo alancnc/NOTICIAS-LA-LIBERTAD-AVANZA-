@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { FichaTrabajo } from "@/components/FichaTrabajo";
+import { ListaTrabajos } from "@/components/ListaTrabajos";
 import { MesAMes } from "@/components/MesAMes";
 import { CabeceraPagina, Sumate } from "@/components/ui";
 import { MESES } from "@/lib/anuario";
@@ -18,13 +18,13 @@ export default function PaginaTrabajos() {
       <CabeceraPagina titulo="Trabajo 2026">
         Tema por tema: qué presentamos, qué pasó después y en qué quedó cada cosa.
       </CabeceraPagina>
-      <section className="ancho grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-label="Todos los temas">
-        {obtenerTrabajos().map((t) => (
-          <FichaTrabajo key={t.slug} trabajo={t} />
-        ))}
+      <section className="ancho" aria-label="Todos los temas">
+        <ListaTrabajos trabajos={obtenerTrabajos()} />
       </section>
-      <section className="ancho seccion">
-        <h2 className="titular mb-8">El año, mes a mes</h2>
+      <section className="seccion">
+        <div className="ancho mb-8">
+          <h2 className="parrafo font-bold">El año, mes a mes.</h2>
+        </div>
         <MesAMes meses={MESES} />
       </section>
       <Sumate />

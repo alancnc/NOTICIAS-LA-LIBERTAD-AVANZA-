@@ -9,26 +9,26 @@ export function CabeceraPagina({
   children?: React.ReactNode;
 }) {
   return (
-    <header className="ancho pb-12 pt-20 sm:pt-28">
-      <h1 className="titular-hero max-w-5xl">{titulo}</h1>
-      {children && <p className="mt-6 max-w-2xl text-[21px] leading-[1.38] text-polar/80">{children}</p>}
+    <header className="ancho flex min-h-[78svh] flex-col justify-end pb-20 pt-32">
+      {children && <p className="parrafo mb-8">{children}</p>}
+      <h1 className="gigante">{titulo}</h1>
     </header>
   );
 }
 
-/** Cierre blanco con la invitación a sumarse. */
+/** Cierre con la invitación a sumarse: el titular entero es el enlace. */
 export function Sumate() {
   return (
-    <section className="ancho pb-20">
-      <div className="ficha-blanca text-center">
-        <h2 className="titular">La libertad también se organiza en tu municipio.</h2>
-        <p className="mx-auto mt-4 max-w-xl">
-          Escribinos y te contamos quién es el referente de tu zona y cómo podés ayudar.
-        </p>
-        <Link href="/contacto" className="boton mt-6">
-          Sumate
-        </Link>
-      </div>
+    <section className="ancho seccion">
+      <p className="parrafo mb-8">
+        Escribinos y te contamos quién es el referente de tu zona y cómo podés ayudar.
+      </p>
+      <Link href="/contacto" className="gigante block w-fit transition-colors hover:text-bosque">
+        Sumate
+      </Link>
+      <p className="gigante eco" aria-hidden="true">
+        Sumate
+      </p>
     </section>
   );
 }
@@ -48,17 +48,17 @@ export function Paginacion({
   return (
     <nav className="mt-12 flex flex-wrap items-center justify-center gap-2" aria-label="Paginación">
       {paginaActual > 1 && (
-        <Link href={href(paginaActual - 1)} rel="prev" className="chip">
+        <Link href={href(paginaActual - 1)} rel="prev" className="pastilla">
           Anterior
         </Link>
       )}
       {Array.from({ length: totalPaginas }, (_, i) => i + 1).map((p) => (
-        <Link key={p} href={href(p)} aria-current={p === paginaActual ? "page" : undefined} className="chip">
+        <Link key={p} href={href(p)} aria-current={p === paginaActual ? "page" : undefined} className="pastilla">
           {p}
         </Link>
       ))}
       {paginaActual < totalPaginas && (
-        <Link href={href(paginaActual + 1)} rel="next" className="chip">
+        <Link href={href(paginaActual + 1)} rel="next" className="pastilla">
           Siguiente
         </Link>
       )}
@@ -68,10 +68,10 @@ export function Paginacion({
 
 export function EstadoVacio({ titulo, mensaje }: { titulo: string; mensaje: string }) {
   return (
-    <div className="ficha px-6 py-20 text-center">
+    <div className="py-20">
       <h2 className="titular-chico">{titulo}</h2>
-      <p className="mx-auto mt-3 max-w-md text-acero">{mensaje}</p>
-      <Link href="/noticias" className="mas mt-6 inline-block">
+      <p className="parrafo mt-3">{mensaje}</p>
+      <Link href="/noticias" className="enlace mt-6 inline-block">
         Ver todas las novedades
       </Link>
     </div>

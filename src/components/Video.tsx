@@ -9,7 +9,7 @@ export function Video({
   className?: string;
 }) {
   return (
-    <video controls playsInline preload="none" poster={`${src}.jpg`} aria-label={titulo} className={`rounded-ficha bg-black ${className}`}>
+    <video controls playsInline preload="none" poster={`${src}.jpg`} aria-label={titulo} className={`bg-bosque ${className}`}>
       <source src={`${src}.mp4`} type="video/mp4" />
     </video>
   );

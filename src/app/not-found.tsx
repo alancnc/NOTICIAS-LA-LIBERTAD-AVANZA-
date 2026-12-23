@@ -9,7 +9,7 @@ export default function NoEncontrado() {
       </CabeceraPagina>
       <div className="ancho flex items-center gap-6 pb-40">
         <Link href="/" className="boton">Ir al inicio</Link>
-        <Link href="/trabajo" className="mas">Ver el trabajo 2026</Link>
+        <Link href="/trabajo" className="enlace">Ver el trabajo 2026</Link>
       </div>
     </>
   );

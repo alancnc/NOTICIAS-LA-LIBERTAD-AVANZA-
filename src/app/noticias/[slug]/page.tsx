@@ -94,40 +94,38 @@ export default async function PaginaNota({
       />
 
       <article>
-        <header className="mx-auto max-w-[860px] px-5 pb-10 pt-16 sm:pt-24">
-          <p className="text-acero">
-            <Link href={`/categoria/${noticia.categoria}`} className="mas text-acero">
+        <header className="ancho pb-14 pt-32">
+          <p className="rotulo">
+            <Link href={`/categoria/${noticia.categoria}`} className="enlace">
               {noticia.categoriaNombre}
             </Link>
-            <span className="ml-4">
-              <time dateTime={noticia.fecha}>{noticia.fechaLegible}</time>
-            </span>
+            <time dateTime={noticia.fecha} className="ml-4">
+              {noticia.fechaLegible}
+            </time>
           </p>
-          <h1 className="titular mt-4">{noticia.titulo}</h1>
-          {noticia.bajada && (
-            <p className="mt-6 text-[21px] leading-[1.38] text-polar/80">{noticia.bajada}</p>
-          )}
+          <h1 className="titular mt-4 lg:text-[94px]">{noticia.titulo}</h1>
+          {noticia.bajada && <p className="parrafo mt-8">{noticia.bajada}</p>}
         </header>
 
         {noticia.imagen && (
-          <figure className="ancho">
-            <div className="ficha aspect-16/9">
-              <Image src={noticia.imagen} alt={noticia.imagenAlt ?? noticia.titulo} fill sizes="(max-width: 1240px) 100vw, 1160px" priority className="object-cover" />
+          <figure>
+            <div className="relative aspect-4/3 max-h-[90svh] w-full sm:aspect-16/9">
+              <Image src={noticia.imagen} alt={noticia.imagenAlt ?? noticia.titulo} fill sizes="100vw" priority className="object-cover" />
             </div>
-            {noticia.credito && <figcaption className="mt-3 text-[14px] text-acero">{noticia.credito}</figcaption>}
+            {noticia.credito && <figcaption className="ancho rotulo mt-3">{noticia.credito}</figcaption>}
           </figure>
         )}
 
-        <div className="mx-auto max-w-[720px] px-5 py-14">
+        <div className="ancho py-20">
           <div className="cuerpo" dangerouslySetInnerHTML={{ __html: noticia.contenidoHtml }} />
           <CompartirNota titulo={noticia.titulo} url={url} />
         </div>
       </article>
 
       {relacionadas.length > 0 && (
-        <section className="ancho pb-24">
+        <section className="ancho seccion">
           <h2 className="titular mb-8">Seguí leyendo</h2>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div>
             {relacionadas.map((n) => (
               <TarjetaNoticia key={n.slug} noticia={n} />
             ))}

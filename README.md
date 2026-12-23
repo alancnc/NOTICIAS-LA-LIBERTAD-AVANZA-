@@ -104,7 +104,7 @@ content/trabajo/         Temas del año, en Markdown
 content/noticias/        Novedades en Markdown
 public/trabajo/          Fotos del trabajo del año
 public/video/            Videos y sus portadas
-public/render/           Provincia en 3D e imagen para compartir
+public/render/           Imagen para compartir en redes
 src/app/                 Páginas (App Router)
 src/components/          Componentes de UI
 src/lib/                 Configuración, datos y lectura del contenido
@@ -112,6 +112,10 @@ src/lib/                 Configuración, datos y lectura del contenido
 
 ## Diseño
 
-Los colores y tamaños están en `src/app/globals.css`. Reglas: el azul sólo va en
-botones de acción, el verde sólo en cifras, sin sombras ni degradados, fotos con
-esquinas de 28px y titulares alineados a la izquierda.
+Tapa de revista: fondo tiza (`#fff8f6`), titulares enormes en magenta (`#db3c8a`)
+y texto en verde bosque (`#00522d`). Sin sombras, degradados ni tarjetas; las
+fotos van a sangre, sin esquinas redondeadas. La navegación son los dos círculos
+de las esquinas. Todo está definido en `src/app/globals.css`.
+
+La referencia usa Beni y Clash Grotesk. Hasta tener esas fuentes, los titulares
+van en Anton y el texto en Inter, las dos libres.

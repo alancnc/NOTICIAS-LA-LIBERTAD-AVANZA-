@@ -37,16 +37,16 @@ export default function Contacto() {
       <CabeceraPagina titulo="Hablemos">
         Elegí el canal que te quede más cómodo. También podés llamar al {SITIO.telefono}.
       </CabeceraPagina>
-      <div className="ancho grid gap-5 pb-24 lg:grid-cols-2">
-        <div className="ficha min-h-[420px]">
-          <Image src="/trabajo/gorras.webp" alt="Dos gorras de La Libertad Avanza Misiones" fill priority sizes="(max-width: 1024px) 100vw, 580px" className="object-cover" />
+      <div className="grid grid-cols-1 lg:grid-cols-2">
+        <div className="relative aspect-square w-full lg:order-last lg:aspect-auto">
+          <Image src="/trabajo/gorras.webp" alt="Dos gorras de La Libertad Avanza Misiones" fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
         </div>
-        <div className="grid gap-5">
+        <div className="px-[clamp(20px,3.5vw,50px)] pb-16">
           {CANALES.map((c) => (
-            <section key={c.titulo} className="ficha-blanca">
+            <section key={c.titulo} className="border-t-2 border-crema py-12">
               <h2 className="titular-chico">{c.titulo}</h2>
-              <p className="mt-2 break-words">{c.texto}</p>
-              <a href={c.href} className="boton mt-5" {...(c.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}>
+              <p className="parrafo mt-3 wrap-anywhere">{c.texto}</p>
+              <a href={c.href} className="boton mt-6" {...(c.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}>
                 {c.etiqueta}
               </a>
             </section>

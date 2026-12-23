@@ -1,245 +1,203 @@
 @import "tailwindcss";
 
 /* ============================================================
-   Sistema de diseño: "instrumento de medianoche"
-   Negro, tipografía enorme y color racionado.
-   Azul: sólo botones de acción. Verde: sólo cifras.
+   Sistema de diseño: tapa de revista.
+   Tiza cálida de fondo, titulares enormes en magenta y texto en
+   verde bosque. Plano: sin sombras, degradados ni marcos.
    ============================================================ */
 
 @theme {
-  --color-polar: #f5f5f7;
+  --color-magenta: #db3c8a;
+  --color-bosque: #00522d;
+  --color-crema: #fce5df;
+  --color-tiza: #fff8f6;
   --color-negro: #000000;
-  --color-carbon: #111111;
-  --color-grafito: #1d1d1f;
-  --color-acero: #86868b;
-  --color-divisor: #6e6e73;
-  --color-control: #333336;
-  --color-glifo: #cccccc;
-  --color-cifra: #00d959;
-  --color-enlace: #0066cc;
-  --color-accion: #0071e3;
-  --color-naranja: #ff791b;
-  --color-brasa: #311400;
+  --color-lila: #d1cfe4;
+  --color-chicle: #f29ebd;
+  --color-algodon: #e878b2;
 
-  --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont,
-    var(--font-inter), "Segoe UI", Roboto, sans-serif;
-  --font-sans: "SF Pro Text", -apple-system, BlinkMacSystemFont,
-    var(--font-inter), "Segoe UI", Roboto, sans-serif;
-
-  --radius-ficha: 28px;
-  --radius-chip: 36px;
+  --font-display: var(--font-anton), "Antonio", Impact, sans-serif;
+  --font-sans: "Clash Grotesk", var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 72px;
+  scroll-padding-top: 90px;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--color-carbon);
-  color: var(--color-polar);
+  background: var(--color-tiza);
+  color: var(--color-bosque);
   font-family: var(--font-sans);
-  font-size: 17px;
-  line-height: 1.47;
-  letter-spacing: -0.374px;
+  font-size: 18px;
+  line-height: 1.35;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
 
 ::selection {
-  background: var(--color-accion);
-  color: #fff;
+  background: var(--color-magenta);
+  color: var(--color-negro);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accion);
+  outline: 3px solid var(--color-bosque);
   outline-offset: 3px;
 }
 
 @layer components {
   .ancho {
     width: 100%;
-    max-width: 1240px;
+    max-width: 1440px;
     margin-inline: auto;
-    padding-inline: clamp(20px, 4vw, 40px);
+    padding-inline: clamp(20px, 3.5vw, 50px);
   }
-
   .seccion {
-    padding-block: clamp(80px, 11vw, 144px);
+    padding-block: clamp(60px, 9vw, 140px);
   }
 
-  .titular-hero,
+  /* Anton es más alta que Beni: 1.06 deja las líneas casi tocándose
+     y todavía hace lugar a las tildes de las mayúsculas. */
+  .gigante,
   .titular,
-  .titular-chico,
-  .cifra {
+  .titular-chico {
     font-family: var(--font-display);
-    font-weight: 600;
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 1.06;
+    color: var(--color-magenta);
+  }
+  .gigante {
+    font-size: clamp(64px, 14.6vw, 230px);
+  }
+  .titular,
+  .titular-chico {
     text-wrap: balance;
   }
-  .titular-hero {
-    font-size: clamp(40px, 7.6vw, 104px);
-    line-height: 1;
-    letter-spacing: -0.009em;
-    text-transform: uppercase;
-  }
   .titular {
-    font-size: clamp(36px, 5.2vw, 64px);
-    line-height: 1.06;
-    letter-spacing: -0.009em;
+    font-size: clamp(50px, 9vw, 130px);
   }
   .titular-chico {
-    font-size: 28px;
-    line-height: 1.14;
-    letter-spacing: 0.007em;
+    font-size: clamp(34px, 4.4vw, 60px);
   }
-  .cifra {
-    color: var(--color-cifra);
-    font-size: clamp(38px, 6vw, 80px);
-    line-height: 1;
-    letter-spacing: -0.009em;
-    font-variant-numeric: tabular-nums;
+  /* Eco: la misma voz, más baja */
+  .eco {
+    color: var(--color-chicle);
   }
 
-  /* Píldora azul: 3px 10px, con zona táctil ampliada */
-  .boton {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    border-radius: 980px;
-    background: var(--color-accion);
-    color: #fff;
-    padding: 3px 10px;
-    font-size: 12px;
-    line-height: 16px;
-    letter-spacing: -0.12px;
-    white-space: nowrap;
+  .rotulo {
+    font-size: 14px;
+    line-height: 17px;
+    font-weight: 500;
+  }
+  .parrafo {
+    font-size: 20px;
+    line-height: 1.35;
+    max-width: 56ch;
+  }
+
+  .pastilla {
+    display: inline-block;
+    border-radius: 9999px;
+    background: var(--color-crema);
+    color: var(--color-bosque);
+    padding: 7px 15px;
+    font-size: 14px;
+    line-height: 17px;
+    font-weight: 500;
+  }
+  button.pastilla,
+  a.pastilla {
+    cursor: pointer;
+    padding-block: 12px;
     transition: background 0.2s;
   }
-  .boton::after {
-    content: "";
-    position: absolute;
-    inset: -11px -6px;
+  button.pastilla:hover,
+  a.pastilla:hover {
+    background: var(--color-chicle);
   }
-  .boton:hover {
-    background: #0077ed;
+  .pastilla[aria-pressed="true"],
+  .pastilla[aria-current="page"] {
+    background: var(--color-bosque);
+    color: var(--color-tiza);
   }
 
-  .chip {
-    border-radius: var(--radius-chip);
-    background: rgb(66 66 69 / 0.72);
-    color: rgb(255 255 255 / 0.8);
-    padding: 11px 18px;
-    font-size: 14px;
-    line-height: 18px;
-    letter-spacing: -0.224px;
-    white-space: nowrap;
-    cursor: pointer;
+  .enlace {
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--color-chicle);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+    transition: text-decoration-color 0.2s;
+  }
+  .enlace:hover {
+    text-decoration-color: var(--color-magenta);
+  }
+
+  .boton {
+    display: inline-block;
+    border-radius: 10px;
+    background: var(--color-bosque);
+    color: var(--color-tiza);
+    padding: 13px 22px;
+    font-size: 16px;
+    line-height: 19px;
+    font-weight: 700;
     transition:
       background 0.2s,
       color 0.2s;
   }
-  .chip:hover {
-    color: #fff;
-    background: rgb(90 90 94 / 0.8);
-  }
-  .chip[aria-pressed="true"],
-  .chip[aria-current="page"] {
-    background: var(--color-polar);
-    color: var(--color-grafito);
+  .boton:hover {
+    background: var(--color-magenta);
+    color: var(--color-negro);
   }
 
-  .estado {
-    display: inline-block;
-    border-radius: 5px;
-    background: var(--color-brasa);
-    color: var(--color-naranja);
-    padding: 3px 8px;
-    font-size: 12px;
-    line-height: 16px;
-    font-weight: 600;
-    letter-spacing: -0.12px;
+  .circulo {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 9999px;
+    background: var(--color-magenta);
+    color: var(--color-negro);
+    transition: background 0.2s;
   }
-
-  .ficha {
-    position: relative;
-    overflow: hidden;
-    border-radius: var(--radius-ficha);
-    background: #000;
-  }
-  .ficha-blanca {
-    border-radius: var(--radius-ficha);
-    background: #fff;
-    color: var(--color-grafito);
-    padding: clamp(24px, 3vw, 40px);
-  }
-
-  .mas {
-    color: var(--color-polar);
-    text-decoration: underline;
-    text-decoration-color: var(--color-divisor);
-    text-underline-offset: 4px;
-    transition: text-decoration-color 0.2s;
-  }
-  .mas:hover {
-    text-decoration-color: currentColor;
-  }
-  .ficha-blanca .mas {
-    color: var(--color-enlace);
-    text-decoration-color: transparent;
-  }
-  .ficha-blanca .mas:hover {
-    text-decoration-color: currentColor;
-  }
-
-  .carril {
-    display: flex;
-    gap: 20px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    padding-inline: max(clamp(20px, 4vw, 40px), calc((100vw - 1240px) / 2 + 40px));
-    scroll-padding-inline: max(clamp(20px, 4vw, 40px), calc((100vw - 1240px) / 2 + 40px));
-  }
-  .carril > * {
-    scroll-snap-align: start;
-    flex: none;
+  .circulo:hover {
+    background: var(--color-algodon);
   }
 
   /* Texto largo generado desde Markdown */
-  .cuerpo > * + * {
-    margin-top: 1.2em;
-  }
   .cuerpo {
-    font-size: 19px;
-    line-height: 1.5;
-    letter-spacing: 0;
-    color: rgb(245 245 247 / 0.86);
+    font-size: 20px;
+    line-height: 1.4;
+    max-width: 60ch;
+  }
+  .cuerpo > * + * {
+    margin-top: 1.1em;
   }
   .cuerpo h2,
   .cuerpo h3 {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 28px;
-    line-height: 1.14;
-    color: var(--color-polar);
+    font-weight: 700;
+    font-size: 30px;
+    line-height: 1.2;
     margin-top: 2em;
   }
   .cuerpo h3 {
-    font-size: 21px;
+    font-size: 24px;
   }
   .cuerpo strong {
-    color: var(--color-polar);
-    font-weight: 600;
+    font-weight: 700;
   }
   .cuerpo em {
     font-style: normal;
-    font-size: 14px;
-    color: var(--color-acero);
+    font-size: 16px;
   }
   .cuerpo a {
+    font-weight: 500;
     text-decoration: underline;
-    text-underline-offset: 3px;
+    text-decoration-color: var(--color-magenta);
+    text-underline-offset: 4px;
   }
   .cuerpo ul,
   .cuerpo ol {
@@ -250,30 +208,28 @@ body {
     list-style: decimal;
   }
   .cuerpo li + li {
-    margin-top: 0.5em;
+    margin-top: 0.4em;
   }
   .cuerpo li::marker {
-    color: var(--color-divisor);
+    color: var(--color-magenta);
   }
   .cuerpo blockquote {
-    font-size: 24px;
-    line-height: 1.25;
-    font-weight: 600;
-    color: var(--color-polar);
+    font-size: 30px;
+    line-height: 1.2;
+    font-weight: 500;
   }
   .cuerpo img {
     width: 100%;
     height: auto;
-    border-radius: var(--radius-ficha);
   }
   .cuerpo table {
     display: block;
     overflow-x: auto;
-    font-size: 15px;
+    font-size: 16px;
   }
   .cuerpo th,
   .cuerpo td {
-    border-bottom: 1px solid var(--color-control);
+    border-bottom: 2px solid var(--color-crema);
     padding: 10px 16px 10px 0;
     text-align: left;
   }
