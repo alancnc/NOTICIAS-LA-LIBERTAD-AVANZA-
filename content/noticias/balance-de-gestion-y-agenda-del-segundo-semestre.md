@@ -1,4 +1,5 @@
 ---
+borrador: true
 titulo: "Balance de gestión y agenda del segundo semestre en Misiones"
 bajada: "El espacio hizo un repaso del trabajo realizado en la primera mitad del año y presentó los ejes de su agenda para los próximos meses en la provincia."
 fecha: "2026-07-12"

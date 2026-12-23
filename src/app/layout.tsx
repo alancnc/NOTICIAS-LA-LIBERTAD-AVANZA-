@@ -1,32 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Cabin, Inter, Instrument_Serif, Manrope } from "next/font/google";
+import { Inter } from "next/font/google";
 import { Encabezado } from "@/components/Encabezado";
 import { PiePagina } from "@/components/PiePagina";
 import { SITIO } from "@/lib/config";
 import "./globals.css";
 
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-manrope",
-});
-
-const cabin = Cabin({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-cabin",
-});
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
-});
-
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   variable: "--font-inter",
 });
 
@@ -38,14 +18,7 @@ export const metadata: Metadata = {
   },
   description: SITIO.descripcion,
   applicationName: SITIO.nombre,
-  keywords: [
-    "La Libertad Avanza",
-    "Misiones",
-    "noticias",
-    "Posadas",
-    "política",
-    "LLA Misiones",
-  ],
+  keywords: ["Adrián Núñez", "Misiones", "La Libertad Avanza", "Ley de Lemas", "Posadas"],
   authors: [{ name: SITIO.nombre }],
   openGraph: {
     type: "website",
@@ -54,11 +27,13 @@ export const metadata: Metadata = {
     siteName: SITIO.nombre,
     title: SITIO.titulo,
     description: SITIO.descripcion,
+    images: [{ url: "/render/compartir.jpg", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: SITIO.titulo,
     description: SITIO.descripcion,
+    images: ["/render/compartir.jpg"],
   },
   alternates: {
     canonical: "/",
@@ -72,24 +47,18 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#6b20cd" },
-    { media: "(prefers-color-scheme: dark)", color: "#120a20" },
-  ],
+  themeColor: "#111111",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="es-AR"
-      className={`${manrope.variable} ${cabin.variable} ${instrumentSerif.variable} ${inter.variable}`}
-    >
+    <html lang="es-AR" className={inter.variable}>
       <body className="flex min-h-screen flex-col">
         <a
           href="#contenido"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-lla-700 focus:px-4 focus:py-2 focus:font-bold focus:text-white"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-accion focus:px-4 focus:py-2 focus:font-semibold focus:text-white"
         >
           Saltar al contenido
         </a>

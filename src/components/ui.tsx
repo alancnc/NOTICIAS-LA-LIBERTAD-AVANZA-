@@ -1,60 +1,35 @@
 import Link from "next/link";
-import type { Noticia } from "@/lib/noticias";
 
-export function TituloSeccion({
+/** Encabezado de las páginas interiores. */
+export function CabeceraPagina({
+  titulo,
   children,
-  href,
-  enlaceTexto = "Ver todo",
 }: {
-  children: React.ReactNode;
-  href?: string;
-  enlaceTexto?: string;
+  titulo: string;
+  children?: React.ReactNode;
 }) {
   return (
-    <div className="mb-6 flex items-end justify-between gap-4 border-b border-white/15 pb-3">
-      <h2 className="font-instrument text-2xl text-white sm:text-3xl">
-        {children}
-      </h2>
-      {href && (
-        <Link
-          href={href}
-          className="font-manrope shrink-0 text-sm font-semibold text-brand transition-opacity hover:opacity-70"
-        >
-          {enlaceTexto} →
-        </Link>
-      )}
-    </div>
+    <header className="ancho pb-12 pt-20 sm:pt-28">
+      <h1 className="titular-hero max-w-5xl">{titulo}</h1>
+      {children && <p className="mt-6 max-w-2xl text-[21px] leading-[1.38] text-polar/80">{children}</p>}
+    </header>
   );
 }
 
-/** Cinta de último momento. Sólo se muestra si hay notas marcadas como urgentes. */
-export function CintaUrgente({ noticias }: { noticias: Noticia[] }) {
-  if (noticias.length === 0) return null;
-
-  const items = [...noticias, ...noticias];
-
+/** Cierre blanco con la invitación a sumarse. */
+export function Sumate() {
   return (
-    <div className="relative border-b border-red-800 bg-red-700 text-white">
-      <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 sm:px-6 lg:px-8">
-        <span className="font-manrope shrink-0 py-2.5 text-xs font-bold uppercase tracking-wider">
-          <span className="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-white align-middle" />
-          Último momento
-        </span>
-        <div className="marquesina-contenedor relative flex-1 overflow-hidden">
-          <div className="marquesina flex w-max gap-8 py-2.5">
-            {items.map((n, i) => (
-              <Link
-                key={`${n.slug}-${i}`}
-                href={`/noticias/${n.slug}`}
-                className="font-inter whitespace-nowrap text-sm font-medium hover:underline"
-              >
-                {n.titulo}
-              </Link>
-            ))}
-          </div>
-        </div>
+    <section className="ancho pb-20">
+      <div className="ficha-blanca text-center">
+        <h2 className="titular">La libertad también se organiza en tu municipio.</h2>
+        <p className="mx-auto mt-4 max-w-xl">
+          Escribinos y te contamos quién es el referente de tu zona y cómo podés ayudar.
+        </p>
+        <Link href="/contacto" className="boton mt-6">
+          Sumate
+        </Link>
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -68,79 +43,36 @@ export function Paginacion({
   base: string;
 }) {
   if (totalPaginas <= 1) return null;
-
   const href = (p: number) => (p === 1 ? base : `${base}?pagina=${p}`);
-  const paginas = Array.from({ length: totalPaginas }, (_, i) => i + 1).filter(
-    (p) =>
-      p === 1 ||
-      p === totalPaginas ||
-      Math.abs(p - paginaActual) <= 1,
-  );
 
   return (
-    <nav className="font-manrope mt-12 flex items-center justify-center gap-2" aria-label="Paginación">
+    <nav className="mt-12 flex flex-wrap items-center justify-center gap-2" aria-label="Paginación">
       {paginaActual > 1 && (
-        <Link
-          href={href(paginaActual - 1)}
-          rel="prev"
-          className="rounded-lg border border-borde px-4 py-2 text-sm font-semibold text-fg transition-colors hover:border-lla-400 hover:text-brand"
-        >
-          ← Anterior
+        <Link href={href(paginaActual - 1)} rel="prev" className="chip">
+          Anterior
         </Link>
       )}
-
-      {paginas.map((p, i) => {
-        const anterior = paginas[i - 1];
-        const salto = anterior !== undefined && p - anterior > 1;
-        return (
-          <span key={p} className="flex items-center gap-2">
-            {salto && <span className="px-1 text-fg-subtle">…</span>}
-            <Link
-              href={href(p)}
-              aria-current={p === paginaActual ? "page" : undefined}
-              className={`min-w-10 rounded-lg px-3.5 py-2 text-center text-sm font-bold transition-colors ${
-                p === paginaActual
-                  ? "bg-lla-600 text-white"
-                  : "border border-borde text-fg hover:border-lla-400 hover:text-brand"
-              }`}
-            >
-              {p}
-            </Link>
-          </span>
-        );
-      })}
-
+      {Array.from({ length: totalPaginas }, (_, i) => i + 1).map((p) => (
+        <Link key={p} href={href(p)} aria-current={p === paginaActual ? "page" : undefined} className="chip">
+          {p}
+        </Link>
+      ))}
       {paginaActual < totalPaginas && (
-        <Link
-          href={href(paginaActual + 1)}
-          rel="next"
-          className="rounded-lg border border-borde px-4 py-2 text-sm font-semibold text-fg transition-colors hover:border-lla-400 hover:text-brand"
-        >
-          Siguiente →
+        <Link href={href(paginaActual + 1)} rel="next" className="chip">
+          Siguiente
         </Link>
       )}
     </nav>
   );
 }
 
-export function EstadoVacio({
-  titulo,
-  mensaje,
-}: {
-  titulo: string;
-  mensaje: string;
-}) {
+export function EstadoVacio({ titulo, mensaje }: { titulo: string; mensaje: string }) {
   return (
-    <div className="vidrio rounded-2xl px-6 py-16 text-center">
-      <h3 className="font-instrument text-xl text-white">{titulo}</h3>
-      <p className="font-inter mx-auto mt-2 max-w-md text-sm leading-relaxed text-fg-muted">
-        {mensaje}
-      </p>
-      <Link
-        href="/noticias"
-        className="font-cabin mt-6 inline-block rounded-[10px] bg-acento px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#8f52ff]"
-      >
-        Ver todas las noticias
+    <div className="ficha px-6 py-20 text-center">
+      <h2 className="titular-chico">{titulo}</h2>
+      <p className="mx-auto mt-3 max-w-md text-acero">{mensaje}</p>
+      <Link href="/noticias" className="mas mt-6 inline-block">
+        Ver todas las novedades
       </Link>
     </div>
   );

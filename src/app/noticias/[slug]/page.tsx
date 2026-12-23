@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AguilaLLA } from "@/components/Logo";
 import { TarjetaNoticia } from "@/components/TarjetaNoticia";
-import { TituloSeccion } from "@/components/ui";
 import { CompartirNota } from "@/components/CompartirNota";
 import { SITIO } from "@/lib/config";
 import {
@@ -96,102 +94,40 @@ export default async function PaginaNota({
       />
 
       <article>
-        {/* Cabecera */}
-        <header className="degrade-lla">
-          <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:py-14">
-            <nav className="font-manrope flex flex-wrap items-center gap-2 text-xs font-semibold text-lla-200">
-              <Link href="/" className="hover:text-white">Inicio</Link>
-              <span aria-hidden="true">/</span>
-              <Link href="/noticias" className="hover:text-white">Noticias</Link>
-              <span aria-hidden="true">/</span>
-              <Link
-                href={`/categoria/${noticia.categoria}`}
-                className="text-lla-200 hover:text-white"
-              >
-                {noticia.categoriaNombre}
-              </Link>
-            </nav>
-
-            {noticia.urgente && (
-              <span className="font-manrope mt-5 inline-block rounded bg-red-600 px-2.5 py-1 text-[0.7rem] font-bold uppercase tracking-wider text-white">
-                Último momento
-              </span>
-            )}
-
-            <h1 className="font-instrument mt-4 text-4xl leading-[1.15] text-white sm:text-5xl lg:text-6xl">
-              {noticia.titulo}
-            </h1>
-
-            {noticia.bajada && (
-              <p className="font-inter mt-5 text-lg leading-relaxed text-lla-100">
-                {noticia.bajada}
-              </p>
-            )}
-
-            <div className="font-manrope mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-white/15 pt-5 text-sm text-lla-200">
-              <AguilaLLA className="h-8 w-auto" />
-              <span className="font-semibold text-white">{noticia.autor}</span>
-              <span aria-hidden="true">·</span>
+        <header className="mx-auto max-w-[860px] px-5 pb-10 pt-16 sm:pt-24">
+          <p className="text-acero">
+            <Link href={`/categoria/${noticia.categoria}`} className="mas text-acero">
+              {noticia.categoriaNombre}
+            </Link>
+            <span className="ml-4">
               <time dateTime={noticia.fecha}>{noticia.fechaLegible}</time>
-              <span aria-hidden="true">·</span>
-              <span>{noticia.minutosLectura} min de lectura</span>
-            </div>
-          </div>
+            </span>
+          </p>
+          <h1 className="titular mt-4">{noticia.titulo}</h1>
+          {noticia.bajada && (
+            <p className="mt-6 text-[21px] leading-[1.38] text-polar/80">{noticia.bajada}</p>
+          )}
         </header>
 
-        {/* Imagen destacada */}
         {noticia.imagen && (
-          <figure className="mx-auto max-w-4xl px-4 sm:px-6">
-            <div className="relative -mt-8 aspect-16/9 overflow-hidden rounded-xl bg-lla-950 shadow-lla">
-              <Image
-                src={noticia.imagen}
-                alt={noticia.imagenAlt ?? noticia.titulo}
-                fill
-                sizes="(max-width: 896px) 100vw, 896px"
-                priority
-                className="object-cover"
-              />
+          <figure className="ancho">
+            <div className="ficha aspect-16/9">
+              <Image src={noticia.imagen} alt={noticia.imagenAlt ?? noticia.titulo} fill sizes="(max-width: 1240px) 100vw, 1160px" priority className="object-cover" />
             </div>
-            {noticia.credito && (
-              <figcaption className="mt-2 text-xs text-fg-subtle">
-                {noticia.credito}
-              </figcaption>
-            )}
+            {noticia.credito && <figcaption className="mt-3 text-[14px] text-acero">{noticia.credito}</figcaption>}
           </figure>
         )}
 
-        {/* Cuerpo */}
-        <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-          <div
-            className="nota-cuerpo"
-            dangerouslySetInnerHTML={{ __html: noticia.contenidoHtml }}
-          />
-
-          {noticia.etiquetas.length > 0 && (
-            <div className="font-manrope mt-10 flex flex-wrap items-center gap-2 border-t border-white/10 pt-6">
-              <span className="text-xs font-bold uppercase tracking-wider text-fg-subtle">
-                Temas
-              </span>
-              {noticia.etiquetas.map((e) => (
-                <span
-                  key={e}
-                  className="rounded-full bg-white/5 px-3 py-1 text-xs font-semibold text-fg-muted"
-                >
-                  #{e}
-                </span>
-              ))}
-            </div>
-          )}
-
+        <div className="mx-auto max-w-[720px] px-5 py-14">
+          <div className="cuerpo" dangerouslySetInnerHTML={{ __html: noticia.contenidoHtml }} />
           <CompartirNota titulo={noticia.titulo} url={url} />
         </div>
       </article>
 
-      {/* Relacionadas */}
       {relacionadas.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-          <TituloSeccion href="/noticias">Seguí leyendo</TituloSeccion>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <section className="ancho pb-24">
+          <h2 className="titular mb-8">Seguí leyendo</h2>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {relacionadas.map((n) => (
               <TarjetaNoticia key={n.slug} noticia={n} />
             ))}

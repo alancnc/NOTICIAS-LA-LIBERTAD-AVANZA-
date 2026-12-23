@@ -1,4 +1,5 @@
 ---
+borrador: true
 titulo: "La Libertad Avanza Misiones presentó su plan de reducción impositiva para la provincia"
 bajada: "El espacio detalló una propuesta de tres etapas para bajar la presión fiscal sobre comercios, productores y pymes misioneras, con eje en la eliminación de tasas municipales superpuestas."
 fecha: "2026-07-28"

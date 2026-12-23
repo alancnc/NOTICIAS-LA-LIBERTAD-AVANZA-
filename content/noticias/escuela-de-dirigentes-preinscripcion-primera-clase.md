@@ -5,7 +5,7 @@ fecha: "2026-07-29"
 categoria: "agenda"
 autor: "Prensa LLA Misiones"
 destacada: true
-urgente: true
+urgente: false
 etiquetas: ["Escuela de Dirigentes", "formación", "Posadas", "liderazgo"]
 imagen: "/noticias/escuela-dirigentes-portada.jpg"
 imagenAlt: "Oradores de la Escuela de Dirigentes LLA Misiones durante la jornada de presentación"

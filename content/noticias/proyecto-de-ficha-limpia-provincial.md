@@ -1,4 +1,5 @@
 ---
+borrador: true
 titulo: "El espacio impulsa un proyecto de Ficha Limpia para toda la administración provincial"
 bajada: "La iniciativa busca impedir que personas con condena confirmada en segunda instancia por delitos contra la administración pública accedan a cargos electivos o jerárquicos en Misiones."
 fecha: "2026-07-22"

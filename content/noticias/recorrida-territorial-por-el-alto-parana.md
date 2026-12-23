@@ -1,4 +1,5 @@
 ---
+borrador: true
 titulo: "Recorrida territorial por el Alto Paraná: encuentros con vecinos en Eldorado y Puerto Iguazú"
 bajada: "Referentes del espacio mantuvieron reuniones con comerciantes, productores y vecinos para relevar las principales demandas de la zona norte de la provincia."
 fecha: "2026-07-25"

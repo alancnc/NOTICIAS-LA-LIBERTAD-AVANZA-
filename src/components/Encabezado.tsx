@@ -3,188 +3,76 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { NAVEGACION, SITIO } from "@/lib/config";
 import { AguilaLLA } from "./Logo";
-import { CATEGORIAS, NAVEGACION, SITIO } from "@/lib/config";
 
-const ENLACES_NAV = NAVEGACION;
-
-function ChevronDown() {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className="transition-transform duration-200 group-hover:rotate-180"
-    >
-      <path d="m6 9 6 6 6-6" />
-    </svg>
-  );
-}
-
-/**
- * El nombre va en HTML y no como parte de un PNG, para que se lea nítido
- * a la altura de la barra. El águila acompaña como marca del espacio.
- */
-function LogoEncabezado() {
-  return (
-    <Link
-      href="/"
-      className="flex items-center gap-3"
-      aria-label={`${SITIO.nombre} — Inicio`}
-    >
-      <AguilaLLA className="h-10 w-auto shrink-0 sm:h-12" />
-      <span className="font-manrope leading-none">
-        <span className="block text-xl font-extrabold uppercase leading-none tracking-tight text-white sm:text-2xl">
-          Adrián Núñez
-        </span>
-        <span className="mt-1 block text-[0.6rem] font-bold uppercase tracking-[0.22em] text-white/75">
-          {SITIO.espacio} · {SITIO.provincia}
-        </span>
-      </span>
-    </Link>
-  );
-}
-
+/** Barra global de 44px. En la portada no queda fija: ese lugar lo toma la barra local. */
 export function Encabezado() {
   const ruta = usePathname();
-  const [menuAbierto, setMenuAbierto] = useState(false);
-  const enInicio = ruta === "/";
+  const [abierto, setAbierto] = useState(false);
 
-  useEffect(() => setMenuAbierto(false), [ruta]);
+  useEffect(() => setAbierto(false), [ruta]);
 
   useEffect(() => {
-    document.body.style.overflow = menuAbierto ? "hidden" : "";
+    if (!abierto) return;
+    const cerrar = (e: KeyboardEvent) => e.key === "Escape" && setAbierto(false);
+    document.body.style.overflow = "hidden";
+    addEventListener("keydown", cerrar);
     return () => {
       document.body.style.overflow = "";
+      removeEventListener("keydown", cerrar);
     };
-  }, [menuAbierto]);
+  }, [abierto]);
 
-  const esActiva = (href: string) =>
-    href === "/" ? ruta === "/" : ruta.startsWith(href);
+  const activa = (href: string) => (href === "/" ? ruta === "/" : ruta.startsWith(href));
 
   return (
-    <header
-      className={`sticky top-0 z-50 ${
-        enInicio ? "bg-transparent" : "border-b border-white/10 bg-[#1c0740]/90 backdrop-blur-md"
-      }`}
-    >
-      <div className="mx-auto flex items-center justify-between px-6 py-4 lg:px-[120px]">
-        <LogoEncabezado />
+    <header className={`z-50 bg-carbon ${ruta === "/" && !abierto ? "relative" : "sticky top-0"}`}>
+      <div className="ancho flex h-11 items-center justify-between gap-6 text-[12px] leading-none tracking-[-0.12px]">
+        <Link href="/" className="flex h-11 items-center gap-2 text-white/80 hover:text-white">
+          <AguilaLLA className="h-[18px] w-auto" />
+          <span>{SITIO.nombre}</span>
+        </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Principal">
-          {ENLACES_NAV.map((item) =>
-            item.desplegable ? (
-              <div key={item.href} className="group relative">
-                <Link
-                  href={item.href}
-                  aria-current={esActiva(item.href) ? "page" : undefined}
-                  className="flex items-center gap-1 px-3 py-2 font-manrope text-sm font-medium text-white transition-opacity hover:opacity-80"
-                >
-                  {item.etiqueta}
-                  <ChevronDown />
-                </Link>
-                <div className="invisible absolute left-0 top-full w-56 -translate-y-1 rounded-xl border border-white/10 bg-lla-950/95 p-2 opacity-0 shadow-lla backdrop-blur transition-all duration-150 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-                  {CATEGORIAS.slice(0, 5).map((c) => (
-                    <Link
-                      key={c.clave}
-                      href={`/categoria/${c.clave}`}
-                      className="block rounded-lg px-3 py-2 font-manrope text-sm text-lla-100 hover:bg-white/10 hover:text-white"
-                    >
-                      {c.nombre}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            ) : (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={esActiva(item.href) ? "page" : undefined}
-                className="px-3 py-2 font-manrope text-sm font-medium text-white transition-opacity hover:opacity-80"
-              >
-                {item.etiqueta}
-              </Link>
-            ),
-          )}
+        <nav className="hidden items-center gap-7 md:flex" aria-label="Principal">
+          {NAVEGACION.slice(1).map((e) => (
+            <Link
+              key={e.href}
+              href={e.href}
+              aria-current={activa(e.href) ? "page" : undefined}
+              className={`flex h-11 items-center transition-colors hover:text-white ${activa(e.href) ? "text-white" : "text-white/80"}`}
+            >
+              {e.etiqueta}
+            </Link>
+          ))}
         </nav>
-
-        <div className="hidden items-center gap-3 lg:flex">
-          <Link
-            href="/contacto"
-            className="rounded-lg border border-[#d4d4d4] bg-white px-4 py-2 font-manrope text-sm font-semibold text-[#171717] transition-colors hover:bg-white/90"
-          >
-            Contacto
-          </Link>
-          <Link
-            href="/contacto"
-            className="rounded-lg bg-acento px-4 py-2 font-manrope text-sm font-semibold text-[#fafafa] shadow-lla transition-colors hover:bg-[#8f52ff]"
-          >
-            Sumate
-          </Link>
-        </div>
 
         <button
           type="button"
-          onClick={() => setMenuAbierto(true)}
-          aria-label="Abrir menú"
-          aria-expanded={menuAbierto}
-          className="text-white lg:hidden"
+          onClick={() => setAbierto(!abierto)}
+          aria-expanded={abierto}
+          aria-label={abierto ? "Cerrar menú" : "Abrir menú"}
+          className="-mr-3 grid size-11 place-items-center text-glifo md:hidden"
         >
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-            <path d="M3 6h18M3 12h18M3 18h18" />
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" aria-hidden="true">
+            <path d={abierto ? "M3.5 3.5l11 11M14.5 3.5l-11 11" : "M2 6h14M2 12h14"} />
           </svg>
         </button>
       </div>
 
-      {/* Menú móvil a pantalla completa */}
-      {menuAbierto && (
-        <div className="fixed inset-0 z-[60] flex flex-col bg-black lg:hidden">
-          <div className="flex items-center justify-between px-6 py-4">
-            <LogoEncabezado />
-            <button
-              type="button"
-              onClick={() => setMenuAbierto(false)}
-              aria-label="Cerrar menú"
-              className="text-white"
+      {abierto && (
+        <nav className="fixed inset-x-0 bottom-0 top-11 overflow-y-auto bg-carbon px-5 pt-6 md:hidden" aria-label="Menú">
+          {NAVEGACION.map((e) => (
+            <Link
+              key={e.href}
+              href={e.href}
+              onClick={() => setAbierto(false)}
+              className="titular-chico block py-3"
             >
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                <path d="M18 6 6 18M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-          <nav className="flex flex-1 flex-col items-center justify-center gap-8">
-            {ENLACES_NAV.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={esActiva(item.href) ? "page" : undefined}
-                className="font-manrope text-2xl font-semibold text-white"
-              >
-                {item.etiqueta}
-              </Link>
-            ))}
-            <div className="mt-4 flex flex-col items-center gap-4">
-              <Link
-                href="/contacto"
-                className="rounded-lg border border-[#d4d4d4] bg-white px-8 py-3 font-manrope text-sm font-semibold text-[#171717]"
-              >
-                Contacto
-              </Link>
-              <Link
-                href="/contacto"
-                className="rounded-lg bg-acento px-8 py-3 font-manrope text-sm font-semibold text-[#fafafa]"
-              >
-                Sumate
-              </Link>
-            </div>
-          </nav>
-        </div>
+              {e.etiqueta}
+            </Link>
+          ))}
+        </nav>
       )}
     </header>
   );

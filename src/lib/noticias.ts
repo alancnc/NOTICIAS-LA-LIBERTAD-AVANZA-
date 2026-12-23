@@ -35,7 +35,8 @@ const FORMATO_FECHA = new Intl.DateTimeFormat("es-AR", {
   day: "numeric",
   month: "long",
   year: "numeric",
-  timeZone: "America/Argentina/Buenos_Aires",
+  // Las fechas se cargan sin hora ("2026-08-08") y se leen como UTC.
+  timeZone: "UTC",
 });
 
 function formatearFecha(iso: string): string {
@@ -104,18 +105,22 @@ export function obtenerSlugs(): string[] {
   return obtenerNoticias().map((n) => n.slug);
 }
 
+/** Convierte Markdown a HTML. El contenido es propio del repositorio. */
+export async function markdownAHtml(md: string): Promise<string> {
+  const procesado = await remark()
+    .use(remarkGfm)
+    .use(remarkHtml, { sanitize: false })
+    .process(md);
+  return procesado.toString();
+}
+
 export async function obtenerNoticia(
   slug: string,
 ): Promise<NoticiaCompleta | null> {
   const noticia = obtenerNoticias().find((n) => n.slug === slug);
   if (!noticia) return null;
 
-  const procesado = await remark()
-    .use(remarkGfm)
-    .use(remarkHtml, { sanitize: false })
-    .process(noticia.contenidoMd);
-
-  return { ...noticia, contenidoHtml: procesado.toString() };
+  return { ...noticia, contenidoHtml: await markdownAHtml(noticia.contenidoMd) };
 }
 
 export function noticiasPorCategoria(categoria: string): Noticia[] {

@@ -40,26 +40,29 @@ Primer párrafo...
 Más contenido en Markdown (negritas, listas, citas, tablas).
 ```
 
+Con `borrador: true` la nota queda guardada pero no se publica.
+
 Categorías disponibles: `politica`, `provincia`, `legislatura`, `economia`,
 `municipios`, `comunicados`, `agenda` (se configuran en `src/lib/config.ts`).
 
+### Formato de un tema de trabajo
+
+Cada tema de "Trabajo 2026" es un `.md` en `content/trabajo/`. Aparece solo en la
+portada, en `/trabajo` y en su propia página. Obligatorios: `orden`, `titulo`,
+`resumen`, `tema`, `imagen`, `imagenAlt`. Opcionales: `estado`, `posicion`,
+`cita`, `citaFecha`, `cifras`, `galeria`, `video` (ruta sin extensión: necesita
+`.mp4` y `.jpg`), `videoTitulo`, `videoHorizontal`, `enlace`, `enlaceTexto`, `grafico`.
+
+Las cifras de portada, la cronología, los casos y el equipo están en
+`src/lib/anuario.ts`; los referentes por municipio, en `src/lib/territorio.ts`.
+
 ## Pendiente de completar
 
-Estos puntos están marcados en el código y esperan contenido real:
-
-- **Biografía y recorrido** — `src/app/trayectoria/page.tsx` tiene dos bloques
-  "Sección en preparación" para reemplazar por el texto definitivo.
-- **Retrato** — la portada (`src/app/page.tsx`) muestra el emblema del espacio
-  donde debería ir una foto de Adrián.
-- **Propuestas** — `EJES` en `src/lib/config.ts` hoy refleja los pilares del
-  espacio; conviene reemplazarlo por las propuestas propias.
-- **Rol/cargo** — el campo `rol` en `src/lib/config.ts`.
-- **Redes y correo** — hoy son los del espacio en Misiones; reemplazar si tiene
-  cuentas propias.
-- **Video del hero** — `src/components/Hero.tsx` usa un clip de referencia que
-  debe cambiarse por material propio.
-- **Novedades de ejemplo** — seis de las notas en `content/noticias/` son textos
-  de muestra; conviene reemplazarlos por novedades reales.
+- **Biografía** de Adrián en `src/app/trayectoria/page.tsx`.
+- **Redes y correo**: hoy son los del espacio en Misiones.
+- **Municipios**: falta el detalle de algunos con referente (`src/lib/territorio.ts`).
+- **Novedades de muestra**: seis notas de `content/noticias/` son textos de
+  ejemplo y están como `borrador: true`.
 
 ## Despliegue en Vercel
 
@@ -97,17 +100,18 @@ npm run start    # sirve el build
 ## Estructura
 
 ```
+content/trabajo/         Temas del año, en Markdown
 content/noticias/        Novedades en Markdown
-public/noticias/         Imágenes de las novedades
+public/trabajo/          Fotos del trabajo del año
+public/video/            Videos y sus portadas
+public/render/           Provincia en 3D e imagen para compartir
 src/app/                 Páginas (App Router)
 src/components/          Componentes de UI
-src/lib/config.ts        Datos personales, ejes, categorías, navegación
-src/lib/noticias.ts      Lectura y procesamiento de las novedades
+src/lib/                 Configuración, datos y lectura del contenido
 ```
 
-## Personalización
+## Diseño
 
-- **Colores**: paleta violeta en `src/app/globals.css` (variables `--color-lla-*`
-  y `--color-acento`).
-- **Logo**: `public/aguila-lla.png` y `public/logo-lla-misiones.png`.
-- **Datos personales, ejes y navegación**: `src/lib/config.ts`.
+Los colores y tamaños están en `src/app/globals.css`. Reglas: el azul sólo va en
+botones de acción, el verde sólo en cifras, sin sombras ni degradados, fotos con
+esquinas de 28px y titulares alineados a la izquierda.

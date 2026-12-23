@@ -6,15 +6,13 @@
 export const SITIO = {
   nombre: "Adrián Núñez",
   nombreCorto: "Adrián Núñez",
-  // PENDIENTE: confirmar el cargo o rol con el que quiere presentarse
-  // (por ejemplo: "Presidente de La Libertad Avanza Misiones", "Concejal",
-  // "Precandidato a diputado provincial"). Se muestra bajo su nombre.
-  rol: "La Libertad Avanza Misiones",
+  rol: "Presidente de La Libertad Avanza Misiones",
+  anio: 2026,
   espacio: "La Libertad Avanza",
   provincia: "Misiones",
   titulo: "Adrián Núñez | La Libertad Avanza Misiones",
   descripcion:
-    "Sitio personal de Adrián Núñez. Trayectoria, propuestas y actividad en la provincia de Misiones junto a La Libertad Avanza.",
+    "El trabajo de Adrián Núñez durante 2026: proyectos, sesiones, recorridas y resultados de La Libertad Avanza en Misiones.",
   // Cambiar por el dominio propio una vez configurado en Vercel.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://adriannunez.vercel.app",
   idioma: "es-AR",
@@ -33,50 +31,50 @@ export const SITIO = {
   },
 } as const;
 
-/**
- * Ejes de trabajo que se muestran en la portada y en /propuestas.
- * PENDIENTE: revisar y reemplazar por las propuestas propias de Adrián.
- * Hoy reflejan los pilares del espacio en Misiones.
- */
-export interface Eje {
-  clave: string;
+/** Lo que sigue: compromisos del cierre del Anuario 2026 (/propuestas). */
+export interface Propuesta {
   titulo: string;
   resumen: string;
   detalle: string;
+  /** Capítulo de trabajo relacionado, si hay. */
+  trabajo?: string;
 }
 
-export const EJES: Eje[] = [
+export const PROPUESTAS: Propuesta[] = [
   {
-    clave: "economia",
-    titulo: "Libertad económica",
-    resumen:
-      "Menos impuestos y menos trabas para que el que produce en Misiones pueda crecer.",
+    titulo: "Terminar con los lemas",
+    resumen: "Que gane el que tiene más votos, en Posadas y en toda la provincia.",
     detalle:
-      "Reglas claras y previsibles para comercios, productores y pymes. Reducción de la presión impositiva provincial, eliminación de tasas superpuestas y simplificación de trámites para que abrir y sostener un emprendimiento deje de ser una carrera de obstáculos.",
+      "El proyecto que firmamos junto a la UCR y al PRO deroga la Ley de Lemas en todo Misiones. La Cámara votó por unanimidad tratarlo. Falta que lo vote.",
+    trabajo: "ley-de-lemas",
   },
   {
-    clave: "transparencia",
-    titulo: "Transparencia y control",
-    resumen:
-      "Cada peso público tiene que poder rastrearse, en formato abierto y a tiempo.",
+    titulo: "Votar con boleta única",
+    resumen: "Una sola boleta, la misma para todos, y ficha limpia para ser candidato.",
     detalle:
-      "Publicación trimestral y en formato abierto de la ejecución presupuestaria, apertura de la información sobre contrataciones y publicidad oficial, y control real del gasto político como condición de cualquier debate serio sobre el presupuesto.",
+      "La boleta sábana premia al que tiene estructura para imprimir papel. La Boleta Única Misionera iguala las condiciones, y Ficha Limpia deja afuera a quien tiene una condena confirmada en segunda instancia.",
+    trabajo: "ley-de-lemas",
   },
   {
-    clave: "instituciones",
-    titulo: "Instituciones fuertes",
-    resumen:
-      "Respeto por la Constitución, división de poderes y una Justicia independiente.",
+    titulo: "Auditar de verdad",
+    resumen: "Que lo que se audita en los papeles se audite en los hechos.",
     detalle:
-      "Idoneidad como requisito para la función pública. Impulso a normas como Ficha Limpia, que impiden que quienes fueron condenados por delitos contra la administración pública vuelvan a administrar recursos de todos los misioneros.",
+      "Desde enero de 2027, dieciséis empresas del Estado quedan bajo fiscalización del Tribunal de Cuentas. Vamos a seguir de cerca que esas cuentas se muestren.",
+    trabajo: "empresas-del-estado",
   },
   {
-    clave: "territorio",
-    titulo: "Territorio y trabajo",
-    resumen:
-      "Presencia permanente en toda la provincia, no sólo en tiempos de campaña.",
+    titulo: "Sacarle peso al que produce",
+    resumen: "Eliminar por ley el anticipo de Ingresos Brutos en la ruta.",
     detalle:
-      "Recorridas y encuentros abiertos en cada municipio para escuchar a vecinos, comerciantes y productores, y convertir esos reclamos en proyectos concretos. La formación de nuevos dirigentes como herramienta para sostener ese trabajo en el tiempo.",
+      "Hoy está suspendido por decisión administrativa, y la suspensión vence. Una ley es la diferencia entre un alivio y un derecho.",
+    trabajo: "aduana-paralela",
+  },
+  {
+    titulo: "Que la policía vuelva a la calle",
+    resumen: "Efectivos en los barrios, no en la puerta de un funcionario.",
+    detalle:
+      "Los seis proyectos sobre la policía y los seis sobre narcomenudeo siguen sin tratamiento. Vamos a insistir hasta que se discutan.",
+    trabajo: "policia-en-la-calle",
   },
 ];
 
@@ -150,15 +148,15 @@ export function nombreCategoria(clave: string): string {
 export interface EnlaceNav {
   etiqueta: string;
   href: string;
-  /** Muestra las secciones de novedades al pasar el mouse. */
-  desplegable?: boolean;
 }
 
 export const NAVEGACION: EnlaceNav[] = [
   { etiqueta: "Inicio", href: "/" },
+  { etiqueta: "Trabajo 2026", href: "/trabajo" },
+  { etiqueta: "Lo que sigue", href: "/propuestas" },
   { etiqueta: "Trayectoria", href: "/trayectoria" },
-  { etiqueta: "Propuestas", href: "/propuestas" },
-  { etiqueta: "Novedades", href: "/noticias", desplegable: true },
+  { etiqueta: "Equipo", href: "/equipo" },
+  { etiqueta: "Novedades", href: "/noticias" },
   { etiqueta: "Contacto", href: "/contacto" },
 ];
 

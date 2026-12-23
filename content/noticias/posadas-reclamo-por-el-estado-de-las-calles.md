@@ -1,4 +1,5 @@
 ---
+borrador: true
 titulo: "Posadas: vecinos de los barrios del sur reclaman por el estado de las calles"
 bajada: "Referentes del espacio acompañaron el reclamo de vecinos por la falta de mantenimiento en arterias de acceso a los barrios del sur de la capital provincial."
 fecha: "2026-07-16"

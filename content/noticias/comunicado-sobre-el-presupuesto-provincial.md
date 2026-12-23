@@ -1,4 +1,5 @@
 ---
+borrador: true
 titulo: "Comunicado: la posición del espacio sobre el Presupuesto provincial"
 bajada: "La Libertad Avanza Misiones fijó postura respecto del proyecto de Presupuesto y reclamó apertura de la información sobre gastos reservados y publicidad oficial."
 fecha: "2026-07-19"

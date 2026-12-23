@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { TarjetaNoticia } from "@/components/TarjetaNoticia";
-import { EstadoVacio, Paginacion } from "@/components/ui";
+import { CabeceraPagina, EstadoVacio, Paginacion } from "@/components/ui";
 import { CATEGORIAS, NOTICIAS_POR_PAGINA } from "@/lib/config";
 import { conteoPorCategoria, obtenerNoticias } from "@/lib/noticias";
 
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Todas las noticias",
+  title: "Novedades",
   description:
-    "Archivo completo de noticias de La Libertad Avanza Misiones: política, provincia, legislatura, economía, municipios y comunicados.",
+    "Las novedades de La Libertad Avanza Misiones: política, provincia, legislatura, economía, municipios y comunicados.",
   alternates: { canonical: "/noticias" },
 };
 
@@ -32,35 +32,16 @@ export default async function PaginaNoticias({
   const visibles = noticias.slice(desde, desde + NOTICIAS_POR_PAGINA);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <header className="border-b border-white/15 pb-5">
-        <p className="font-manrope text-xs font-bold uppercase tracking-[0.2em] text-brand">
-          Archivo
-        </p>
-        <h1 className="font-instrument mt-2 text-4xl text-white sm:text-5xl">
-          Todas las noticias
-        </h1>
-        <p className="font-inter mt-2 text-sm text-fg-muted">
-          {noticias.length} {noticias.length === 1 ? "nota publicada" : "notas publicadas"}
-          {totalPaginas > 1 && ` · página ${numeroPagina} de ${totalPaginas}`}
-        </p>
-      </header>
-
-      {/* Filtro por sección */}
-      <nav className="font-manrope mt-6 flex flex-wrap gap-2" aria-label="Filtrar por sección">
-        <span className="rounded-full bg-acento px-4 py-1.5 text-sm font-semibold text-white">
+    <>
+      <CabeceraPagina titulo="Novedades" />
+      <div className="ancho pb-24">
+      <nav className="flex flex-wrap gap-2" aria-label="Filtrar por sección">
+        <Link href="/noticias" aria-current="page" className="chip">
           Todas
-        </span>
-        {CATEGORIAS.filter((c) => (conteo.get(c.clave) ?? 0) > 0).map((c) => (
-          <Link
-            key={c.clave}
-            href={`/categoria/${c.clave}`}
-            className="rounded-full border border-white/15 px-4 py-1.5 text-sm font-semibold text-fg-muted transition-colors hover:border-acento hover:text-brand"
-          >
+        </Link>
+        {CATEGORIAS.filter((c) => conteo.has(c.clave)).map((c) => (
+          <Link key={c.clave} href={`/categoria/${c.clave}`} className="chip">
             {c.nombre}
-            <span className="ml-1.5 text-xs text-fg-subtle">
-              {conteo.get(c.clave)}
-            </span>
           </Link>
         ))}
       </nav>
@@ -72,7 +53,7 @@ export default async function PaginaNoticias({
             mensaje="Apenas se publique la primera nota va a aparecer en este listado."
           />
         ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {visibles.map((n, i) => (
               <TarjetaNoticia key={n.slug} noticia={n} prioridad={i < 3} />
             ))}
@@ -85,6 +66,7 @@ export default async function PaginaNoticias({
         totalPaginas={totalPaginas}
         base="/noticias"
       />
-    </div>
+      </div>
+    </>
   );
 }

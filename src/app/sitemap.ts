@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { CATEGORIAS, SITIO } from "@/lib/config";
+import { obtenerTrabajos } from "@/lib/trabajo";
 import { obtenerNoticias } from "@/lib/noticias";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -11,6 +12,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const fijas: MetadataRoute.Sitemap = [
     { url: SITIO.url, lastModified: ultimaActualizacion, changeFrequency: "hourly", priority: 1 },
     { url: `${SITIO.url}/noticias`, lastModified: ultimaActualizacion, changeFrequency: "hourly", priority: 0.9 },
+    { url: `${SITIO.url}/trabajo`, changeFrequency: "weekly", priority: 0.9 },
+    ...obtenerTrabajos().map((t) => ({
+      url: `${SITIO.url}/trabajo/${t.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    { url: `${SITIO.url}/equipo`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITIO.url}/trayectoria`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITIO.url}/propuestas`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITIO.url}/contacto`, changeFrequency: "monthly", priority: 0.4 },
